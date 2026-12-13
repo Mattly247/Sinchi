@@ -120,7 +120,7 @@ public:
         System::Drawing::Font^ fSmall = FuenteEscalada(fuenteSmall, escala);
 
         // --- Etiquetas: inicio / nombre del nivel / destino ---
-        SolidBrush^ brEtiqueta = gcnew SolidBrush(Color::FromArgb(255, 255, 245, 220));
+        SolidBrush^ brEtiqueta = CRecursos::Pincel(Color::FromArgb(255, 255, 245, 220));
         g->DrawString("TAMBO INICIAL", fEtiqueta, brEtiqueta, (float)margen, (float)yEtiquetas);
 
         String^ textoNivel = "NIVEL 1: HUIDA EN LAS SOMBRAS";
@@ -130,16 +130,13 @@ public:
         String^ textoDestino = "EL TAMBO DEL CAMAYOC";
         SizeF tamDestino = g->MeasureString(textoDestino, fEtiqueta);
         g->DrawString(textoDestino, fEtiqueta, brEtiqueta, anchoVentana - margen - tamDestino.Width, (float)yEtiquetas);
-        delete brEtiqueta;
 
         // --- Barra de fondo ---
-        SolidBrush^ brFondo = gcnew SolidBrush(Color::FromArgb(140, 0, 0, 0));
+        SolidBrush^ brFondo = CRecursos::Pincel(Color::FromArgb(140, 0, 0, 0));
         g->FillRectangle(brFondo, margen, yBarra, anchoBarraTotal, altoBarra);
-        delete brFondo;
 
-        Pen^ penBorde = gcnew Pen(Color::FromArgb(140, 212, 160, 23), 1);
+        Pen^ penBorde = CRecursos::Lapiz(Color::FromArgb(140, 212, 160, 23), 1);
         g->DrawRectangle(penBorde, margen, yBarra, anchoBarraTotal, altoBarra);
-        delete penBorde;
 
         // --- Relleno segun el progreso ---
         int anchoRelleno = (int)(porcentaje * anchoBarraTotal);
@@ -150,19 +147,17 @@ public:
         delete brRelleno;
 
         // --- Marcador blanco en la posicion actual ---
-        SolidBrush^ brMarcador = gcnew SolidBrush(Color::White);
+        SolidBrush^ brMarcador = CRecursos::Pincel(Color::White);
         g->FillRectangle(brMarcador, margen + anchoRelleno - 1, yBarra - 3, 2, altoBarra + 6);
-        delete brMarcador;
 
         // --- Texto de porcentaje + pixeles recorridos ---
         int porcentajeEntero = (int)(porcentaje * 100);
         String^ textoProgreso = porcentajeEntero + "% RECORRIDO  -  " +
             mundoXJugador.ToString("N0") + " / " + MAPA_ANCHO.ToString("N0");
         SizeF tamProgreso = g->MeasureString(textoProgreso, fSmall);
-        SolidBrush^ brProgreso = gcnew SolidBrush(Color::FromArgb(255, 255, 245, 220));
+        SolidBrush^ brProgreso = CRecursos::Pincel(Color::FromArgb(255, 255, 245, 220));
         g->DrawString(textoProgreso, fSmall, brProgreso,
             (anchoVentana - tamProgreso.Width) / 2.0f, (float)(yBarra + altoBarra + 4 * escala));
-        delete brProgreso;
     }
 
     // ========================================================
@@ -198,23 +193,19 @@ public:
         Rectangle cajaCompleta(x, y, anchoTotal, altoTotal);
 
         // Fondo oscuro semitransparente con borde dorado que pulsa de brillo.
-        SolidBrush^ brFondo = gcnew SolidBrush(Color::FromArgb(190, 13, 6, 18));
+        SolidBrush^ brFondo = CRecursos::Pincel(Color::FromArgb(190, 13, 6, 18));
         g->FillRectangle(brFondo, cajaCompleta);
-        delete brFondo;
 
-        Pen^ penBorde = gcnew Pen(Color::FromArgb(255, 212, 160, 23), 2);
+        Pen^ penBorde = CRecursos::Lapiz(Color::FromArgb(255, 212, 160, 23), 2);
         g->DrawRectangle(penBorde, cajaCompleta);
-        delete penBorde;
 
         // Recuadro de la tecla "E", con su propio brillo pulsante.
         Rectangle cajaTecla(x + padding, y + (altoTotal - anchoRecuadroTecla) / 2, anchoRecuadroTecla, anchoRecuadroTecla);
-        SolidBrush^ brTeclaFondo = gcnew SolidBrush(Color::FromArgb(brillo, 212, 160, 23));
+        SolidBrush^ brTeclaFondo = CRecursos::Pincel(Color::FromArgb(brillo, 212, 160, 23));
         g->FillRectangle(brTeclaFondo, cajaTecla);
-        delete brTeclaFondo;
 
-        Pen^ penTeclaBorde = gcnew Pen(Color::White, 1);
+        Pen^ penTeclaBorde = CRecursos::Lapiz(Color::White, 1);
         g->DrawRectangle(penTeclaBorde, cajaTecla);
-        delete penTeclaBorde;
 
         SizeF tamE = g->MeasureString("E", fTecla);
         DibujarTextoConSombra(g, "E", fTecla, Color::FromArgb(255, 13, 6, 18),
@@ -253,22 +244,18 @@ public:
 
         Rectangle cajaCompleta(x, y, anchoTotal, altoTotal);
 
-        SolidBrush^ brFondo = gcnew SolidBrush(Color::FromArgb(200, 13, 6, 18));
+        SolidBrush^ brFondo = CRecursos::Pincel(Color::FromArgb(200, 13, 6, 18));
         g->FillRectangle(brFondo, cajaCompleta);
-        delete brFondo;
 
-        Pen^ penBorde = gcnew Pen(Color::FromArgb(255, 212, 160, 23), 2);
+        Pen^ penBorde = CRecursos::Lapiz(Color::FromArgb(255, 212, 160, 23), 2);
         g->DrawRectangle(penBorde, cajaCompleta);
-        delete penBorde;
 
         Rectangle cajaTecla(x + padding, y + (altoTotal - anchoRecuadroTecla) / 2, anchoRecuadroTecla, anchoRecuadroTecla);
-        SolidBrush^ brTeclaFondo = gcnew SolidBrush(Color::FromArgb(230, 212, 160, 23));
+        SolidBrush^ brTeclaFondo = CRecursos::Pincel(Color::FromArgb(230, 212, 160, 23));
         g->FillRectangle(brTeclaFondo, cajaTecla);
-        delete brTeclaFondo;
 
-        Pen^ penTeclaBorde = gcnew Pen(Color::White, 1);
+        Pen^ penTeclaBorde = CRecursos::Lapiz(Color::White, 1);
         g->DrawRectangle(penTeclaBorde, cajaTecla);
-        delete penTeclaBorde;
 
         SizeF tamTecla = g->MeasureString(keyLabel, fTecla);
         DibujarTextoConSombra(g, keyLabel, fTecla, Color::FromArgb(255, 13, 6, 18),
@@ -300,13 +287,11 @@ public:
 
         Rectangle cajaCompleta(x, y, anchoTotal, altoTotal);
 
-        SolidBrush^ brFondo = gcnew SolidBrush(Color::FromArgb(200, 13, 6, 18));
+        SolidBrush^ brFondo = CRecursos::Pincel(Color::FromArgb(200, 13, 6, 18));
         g->FillRectangle(brFondo, cajaCompleta);
-        delete brFondo;
 
-        Pen^ penBorde = gcnew Pen(Color::FromArgb(255, 212, 160, 23), 2);
+        Pen^ penBorde = CRecursos::Lapiz(Color::FromArgb(255, 212, 160, 23), 2);
         g->DrawRectangle(penBorde, cajaCompleta);
-        delete penBorde;
 
         DibujarTextoConSombra(g, texto, fTexto, Color::FromArgb(255, 250, 215, 110),
             x + padding, y + (altoTotal - tamTexto.Height) / 2.0f);
@@ -317,13 +302,11 @@ public:
     // semitransparentes oscuros que un solo color plano, sin importar que
     // tan parecido sea el color del texto al fondo de la caja.
     void DibujarTextoConSombra(Graphics^ g, String^ texto, System::Drawing::Font^ fuente, Color color, float x, float y) {
-        SolidBrush^ brSombra = gcnew SolidBrush(Color::FromArgb(220, 0, 0, 0));
+        SolidBrush^ brSombra = CRecursos::Pincel(Color::FromArgb(220, 0, 0, 0));
         g->DrawString(texto, fuente, brSombra, x + 1.0f, y + 1.0f);
-        delete brSombra;
 
-        SolidBrush^ brTexto = gcnew SolidBrush(color);
+        SolidBrush^ brTexto = CRecursos::Pincel(color);
         g->DrawString(texto, fuente, brTexto, x, y);
-        delete brTexto;
     }
 
     // ========================================================
@@ -358,15 +341,13 @@ public:
         int barraY = cajaVida.Y + (int)(18 * escala);
         int barraAncho = anchoCajaVida - (int)(12 * escala);
         int barraAlto = (int)(6 * escala);
-        SolidBrush^ brBarraFondo = gcnew SolidBrush(Color::FromArgb(150, 0, 0, 0));
+        SolidBrush^ brBarraFondo = CRecursos::Pincel(Color::FromArgb(150, 0, 0, 0));
         g->FillRectangle(brBarraFondo, barraX, barraY, barraAncho, barraAlto);
-        delete brBarraFondo;
 
         float pctVida = (float)vidaActual / (float)vidaMax;
         if (pctVida < 0) pctVida = 0;
-        SolidBrush^ brBarraVida = gcnew SolidBrush(Color::FromArgb(255, 220, 70, 55));
+        SolidBrush^ brBarraVida = CRecursos::Pincel(Color::FromArgb(255, 220, 70, 55));
         g->FillRectangle(brBarraVida, barraX, barraY, (int)(barraAncho * pctVida), barraAlto);
-        delete brBarraVida;
 
         // --- Caja MONEDAS ---
         // Layout: [icono] MONEDA   (fila de arriba)
@@ -430,9 +411,8 @@ public:
         float escala = ((float)anchoVentana / PANTALLA_ANCHO + (float)altoVentana / PANTALLA_ALTO) / 2.0f;
 
         // Fondo oscuro semitransparente sobre todo el juego
-        SolidBrush^ brFondoOscuro = gcnew SolidBrush(Color::FromArgb(180, 0, 0, 0));
+        SolidBrush^ brFondoOscuro = CRecursos::Pincel(Color::FromArgb(180, 0, 0, 0));
         g->FillRectangle(brFondoOscuro, 0, 0, anchoVentana, altoVentana);
-        delete brFondoOscuro;
 
         // Panel central (mas alto que antes para que entre la fila de Muna)
         int panelAncho = (int)(420 * escala);
@@ -441,12 +421,10 @@ public:
         int panelY = (altoVentana - panelAlto) / 2;
         Rectangle panel(panelX, panelY, panelAncho, panelAlto);
 
-        SolidBrush^ brPanel = gcnew SolidBrush(Color::FromArgb(255, 13, 6, 18));
+        SolidBrush^ brPanel = CRecursos::Pincel(Color::FromArgb(255, 13, 6, 18));
         g->FillRectangle(brPanel, panel);
-        delete brPanel;
-        Pen^ penPanel = gcnew Pen(Color::FromArgb(255, 212, 160, 23), 2);
+        Pen^ penPanel = CRecursos::Lapiz(Color::FromArgb(255, 212, 160, 23), 2);
         g->DrawRectangle(penPanel, panel);
-        delete penPanel;
 
         System::Drawing::Font^ fTitulo = FuenteEscalada(fuenteTitulo, escala);
         System::Drawing::Font^ fEtiqueta = FuenteEscalada(fuenteEtiqueta, escala);
@@ -464,9 +442,8 @@ public:
             panelX + (panelAncho - tamTitulo.Width) / 2.0f, (float)cursorY);
         cursorY += (int)(42 * escala);
 
-        Pen^ penLinea = gcnew Pen(Color::FromArgb(110, 212, 160, 23), 1);
+        Pen^ penLinea = CRecursos::Lapiz(Color::FromArgb(110, 212, 160, 23), 1);
         g->DrawLine(penLinea, panelX + margenPanel, cursorY, panel.Right - margenPanel, cursorY);
-        delete penLinea;
         cursorY += (int)(18 * escala);
 
         // --- Caja OBJETIVO ---
@@ -605,9 +582,8 @@ public:
         if (pctListo > 1) pctListo = 1;
 
         // Fondo de la caja (mas oscuro mientras esta en cooldown)
-        SolidBrush^ brFondo = gcnew SolidBrush(Color::FromArgb(160, 20, 12, 10));
+        SolidBrush^ brFondo = CRecursos::Pincel(Color::FromArgb(160, 20, 12, 10));
         g->FillRectangle(brFondo, caja);
-        delete brFondo;
 
         // Relleno vertical de abajo hacia arriba, indicando cuanto falta
         int altoRelleno = (int)(tam * pctListo);
@@ -616,9 +592,8 @@ public:
         g->FillRectangle(brRelleno, caja.X, caja.Bottom - altoRelleno, tam, altoRelleno);
         delete brRelleno;
 
-        Pen^ penBorde = gcnew Pen(listo ? Color::FromArgb(255, 230, 180, 40) : Color::FromArgb(255, 160, 60, 30), 2 * escala);
+        Pen^ penBorde = CRecursos::Lapiz(listo ? Color::FromArgb(255, 230, 180, 40) : Color::FromArgb(255, 160, 60, 30), 2 * escala);
         g->DrawRectangle(penBorde, caja);
-        delete penBorde;
 
         // Letra "K" centrada arriba de la caja
         System::Drawing::Font^ fTecla = FuenteEscalada(fuenteNumero, escala);
@@ -644,9 +619,8 @@ public:
         float escala = ((float)anchoVentana / PANTALLA_ANCHO + (float)altoVentana / PANTALLA_ALTO) / 2.0f;
 
         // Fondo rojo oscuro semitransparente, mas dramatico que el de pausa.
-        SolidBrush^ brFondoOscuro = gcnew SolidBrush(Color::FromArgb(210, 25, 5, 8));
+        SolidBrush^ brFondoOscuro = CRecursos::Pincel(Color::FromArgb(210, 25, 5, 8));
         g->FillRectangle(brFondoOscuro, 0, 0, anchoVentana, altoVentana);
-        delete brFondoOscuro;
 
         int panelAncho = (int)(420 * escala);
         int panelAlto = (int)(260 * escala);
@@ -654,12 +628,10 @@ public:
         int panelY = (altoVentana - panelAlto) / 2;
         Rectangle panel(panelX, panelY, panelAncho, panelAlto);
 
-        SolidBrush^ brPanel = gcnew SolidBrush(Color::FromArgb(255, 18, 6, 8));
+        SolidBrush^ brPanel = CRecursos::Pincel(Color::FromArgb(255, 18, 6, 8));
         g->FillRectangle(brPanel, panel);
-        delete brPanel;
-        Pen^ penPanel = gcnew Pen(Color::FromArgb(255, 193, 57, 43), 2);
+        Pen^ penPanel = CRecursos::Lapiz(Color::FromArgb(255, 193, 57, 43), 2);
         g->DrawRectangle(penPanel, panel);
-        delete penPanel;
 
         System::Drawing::Font^ fTitulo = FuenteEscalada(fuenteTitulo, escala);
         System::Drawing::Font^ fSmall = FuenteEscalada(fuenteSmall, escala);
@@ -676,9 +648,8 @@ public:
             panelX + (panelAncho - tamTitulo.Width) / 2.0f, (float)cursorY);
         cursorY += (int)(48 * escala);
 
-        Pen^ penLinea = gcnew Pen(Color::FromArgb(110, 193, 57, 43), 1);
+        Pen^ penLinea = CRecursos::Lapiz(Color::FromArgb(110, 193, 57, 43), 1);
         g->DrawLine(penLinea, panelX + margenPanel, cursorY, panel.Right - margenPanel, cursorY);
-        delete penLinea;
         cursorY += (int)(16 * escala);
 
         // --- Frase tematica ---
@@ -699,14 +670,12 @@ public:
         rectReiniciarDerrota = Rectangle(panelX + margenPanel, cursorY, anchoContenido, altoBoton);
         bool hoverReiniciar = rectReiniciarDerrota.Contains(mouseX, mouseY);
 
-        SolidBrush^ brBotonFondo = gcnew SolidBrush(hoverReiniciar
+        SolidBrush^ brBotonFondo = CRecursos::Pincel(hoverReiniciar
             ? Color::FromArgb(90, 193, 57, 43)
             : Color::FromArgb(46, 193, 57, 43));
         g->FillRectangle(brBotonFondo, rectReiniciarDerrota);
-        delete brBotonFondo;
-        Pen^ penBotonBorde = gcnew Pen(Color::FromArgb(255, 220, 70, 55), 1);
+        Pen^ penBotonBorde = CRecursos::Lapiz(Color::FromArgb(255, 220, 70, 55), 1);
         g->DrawRectangle(penBotonBorde, rectReiniciarDerrota);
-        delete penBotonBorde;
 
         String^ txtBoton = "REINICIAR NIVEL";
         SizeF tamBoton = g->MeasureString(txtBoton, fNumero);
@@ -740,35 +709,30 @@ private:
     }
 
     void DibujarBotonPausa(Graphics^ g, String^ texto, Rectangle r, bool hover, bool esPrincipal, System::Drawing::Font^ fuente) {
-        SolidBrush^ brFondo = gcnew SolidBrush(
+        SolidBrush^ brFondo = CRecursos::Pincel(
             esPrincipal
             ? (hover ? Color::FromArgb(90, 212, 160, 23) : Color::FromArgb(46, 212, 160, 23))
             : (hover ? Color::FromArgb(50, 160, 60, 30) : Color::FromArgb(13, 212, 160, 23)));
         g->FillRectangle(brFondo, r);
-        delete brFondo;
 
-        Pen^ penBorde = gcnew Pen(
+        Pen^ penBorde = CRecursos::Lapiz(
             esPrincipal ? Color::FromArgb(255, 212, 160, 23) : Color::FromArgb(255, 160, 60, 30), 1);
         g->DrawRectangle(penBorde, r);
-        delete penBorde;
 
-        SolidBrush^ brTexto = gcnew SolidBrush(
+        SolidBrush^ brTexto = CRecursos::Pincel(
             esPrincipal ? Color::FromArgb(255, 230, 180, 40) : Color::FromArgb(255, 216, 205, 184));
         SizeF tamTexto = g->MeasureString(texto, fuente);
         g->DrawString(texto, fuente, brTexto, r.X + (r.Width - tamTexto.Width) / 2.0f, r.Y + (r.Height - tamTexto.Height) / 2.0f);
-        delete brTexto;
     }
 
     void DibujarCajaFondo(Graphics^ g, Rectangle r, Color colorAcento) {
-        SolidBrush^ brFondo = gcnew SolidBrush(Color::FromArgb(120, 0, 0, 0));
+        SolidBrush^ brFondo = CRecursos::Pincel(Color::FromArgb(120, 0, 0, 0));
         g->FillRectangle(brFondo, r);
-        delete brFondo;
-        Pen^ penBorde = gcnew Pen(Color::FromArgb(130, colorAcento.R, colorAcento.G, colorAcento.B), 1);
+        Pen^ penBorde = CRecursos::Lapiz(Color::FromArgb(130, colorAcento.R, colorAcento.G, colorAcento.B), 1);
         g->DrawRectangle(penBorde, r);
-        delete penBorde;
     }
 
     System::Drawing::Font^ FuenteEscalada(System::Drawing::Font^ base, float escala) {
-        return gcnew System::Drawing::Font(base->FontFamily, base->Size * escala, base->Style);
+        return CRecursos::Fuente(base->FontFamily->Name, base->Size * escala, base->Style);
     }
 };

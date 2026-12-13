@@ -151,9 +151,8 @@ public:
         float escala = ((float)anchoVentana / PANTALLA_ANCHO + (float)altoVentana / PANTALLA_ALTO) / 2.0f;
 
         // Fondo oscuro semitransparente sobre todo el juego
-        SolidBrush^ brFondoOscuro = gcnew SolidBrush(Color::FromArgb(190, 0, 0, 0));
+        SolidBrush^ brFondoOscuro = CRecursos::Pincel(Color::FromArgb(190, 0, 0, 0));
         g->FillRectangle(brFondoOscuro, 0, 0, anchoVentana, altoVentana);
-        delete brFondoOscuro;
 
         int panelAncho = (int)(460 * escala);
         int panelAlto = (int)(560 * escala);
@@ -161,12 +160,10 @@ public:
         int panelY = (altoVentana - panelAlto) / 2;
         Rectangle panel(panelX, panelY, panelAncho, panelAlto);
 
-        SolidBrush^ brPanel = gcnew SolidBrush(Color::FromArgb(255, 13, 6, 18));
+        SolidBrush^ brPanel = CRecursos::Pincel(Color::FromArgb(255, 13, 6, 18));
         g->FillRectangle(brPanel, panel);
-        delete brPanel;
-        Pen^ penPanel = gcnew Pen(Color::FromArgb(255, 212, 160, 23), 2);
+        Pen^ penPanel = CRecursos::Lapiz(Color::FromArgb(255, 212, 160, 23), 2);
         g->DrawRectangle(penPanel, panel);
-        delete penPanel;
 
         System::Drawing::Font^ fTitulo = FuenteEscalada(fuenteTitulo, escala);
         System::Drawing::Font^ fNombre = FuenteEscalada(fuenteNombre, escala);
@@ -180,37 +177,31 @@ public:
         // --- Titulo ---
         String^ titulo = "TIENDA DEL CAMAYOC";
         SizeF tamTitulo = g->MeasureString(titulo, fTitulo);
-        SolidBrush^ brTitulo = gcnew SolidBrush(Color::FromArgb(255, 212, 160, 23));
+        SolidBrush^ brTitulo = CRecursos::Pincel(Color::FromArgb(255, 212, 160, 23));
         g->DrawString(titulo, fTitulo, brTitulo, panelX + (panelAncho - tamTitulo.Width) / 2.0f, (float)cursorY);
-        delete brTitulo;
         cursorY += (int)(28 * escala);
 
         // --- Frase ---
         String^ frase = "\"Toma lo que necesites para el camino que viene.\"";
         SizeF tamFrase = g->MeasureString(frase, fDetalle);
-        SolidBrush^ brFrase = gcnew SolidBrush(Color::FromArgb(255, 138, 122, 90));
+        SolidBrush^ brFrase = CRecursos::Pincel(Color::FromArgb(255, 138, 122, 90));
         g->DrawString(frase, fDetalle, brFrase, panelX + (panelAncho - tamFrase.Width) / 2.0f, (float)cursorY);
-        delete brFrase;
         cursorY += (int)(22 * escala);
 
-        Pen^ penLinea = gcnew Pen(Color::FromArgb(110, 212, 160, 23), 1);
+        Pen^ penLinea = CRecursos::Lapiz(Color::FromArgb(110, 212, 160, 23), 1);
         g->DrawLine(penLinea, panelX + margenPanel, cursorY, panel.Right - margenPanel, cursorY);
-        delete penLinea;
         cursorY += (int)(14 * escala);
 
         // --- Caja de monedas actuales ---
         int altoCajaMonedas = (int)(34 * escala);
         Rectangle cajaMonedas(panelX + margenPanel, cursorY, anchoContenido, altoCajaMonedas);
-        SolidBrush^ brCM = gcnew SolidBrush(Color::FromArgb(40, 212, 160, 23));
+        SolidBrush^ brCM = CRecursos::Pincel(Color::FromArgb(40, 212, 160, 23));
         g->FillRectangle(brCM, cajaMonedas);
-        delete brCM;
-        Pen^ penCM = gcnew Pen(Color::FromArgb(255, 212, 160, 23), 1);
+        Pen^ penCM = CRecursos::Lapiz(Color::FromArgb(255, 212, 160, 23), 1);
         g->DrawRectangle(penCM, cajaMonedas);
-        delete penCM;
 
-        SolidBrush^ brCMTexto = gcnew SolidBrush(Color::FromArgb(255, 212, 160, 23));
+        SolidBrush^ brCMTexto = CRecursos::Pincel(Color::FromArgb(255, 212, 160, 23));
         g->DrawString("TUS MONEDAS", fDetalle, brCMTexto, cajaMonedas.X + 10 * escala, cajaMonedas.Y + 9 * escala);
-        delete brCMTexto;
 
         String^ txtMonedas = monedas.ToString();
         SizeF tamMonedas = g->MeasureString(txtMonedas, fNombre);
@@ -224,9 +215,8 @@ public:
                 (float)iconoMonTam, (float)iconoMonTam);
         }
 
-        SolidBrush^ brMonedasNum = gcnew SolidBrush(Color::FromArgb(255, 240, 230, 200));
+        SolidBrush^ brMonedasNum = CRecursos::Pincel(Color::FromArgb(255, 240, 230, 200));
         g->DrawString(txtMonedas, fNombre, brMonedasNum, xNumeroMonedas, cajaMonedas.Y + 7 * escala);
-        delete brMonedasNum;
 
         cursorY += altoCajaMonedas + (int)(12 * escala);
 
@@ -253,13 +243,11 @@ public:
 
             Color colorBase = coloresItem[i];
             int alphaFondo = hover ? 50 : 26;
-            SolidBrush^ brFondo = gcnew SolidBrush(Color::FromArgb(alphaFondo, colorBase.R, colorBase.G, colorBase.B));
+            SolidBrush^ brFondo = CRecursos::Pincel(Color::FromArgb(alphaFondo, colorBase.R, colorBase.G, colorBase.B));
             g->FillRectangle(brFondo, r);
-            delete brFondo;
 
-            Pen^ penBorde = gcnew Pen(Color::FromArgb(yaComprado ? 60 : 200, colorBase.R, colorBase.G, colorBase.B), 1);
+            Pen^ penBorde = CRecursos::Lapiz(Color::FromArgb(yaComprado ? 60 : 200, colorBase.R, colorBase.G, colorBase.B), 1);
             g->DrawRectangle(penBorde, r);
-            delete penBorde;
 
             // --- Icono (si existe el archivo) ---
             int iconoTam = (int)(40 * escala);
@@ -271,15 +259,13 @@ public:
             int textoX = iconoX + iconoTam + (int)(10 * escala);
 
             // --- Nombre y descripcion ---
-            SolidBrush^ brNombre = gcnew SolidBrush(Color::FromArgb(255, colorBase.R + 60 > 255 ? 255 : colorBase.R + 60,
+            SolidBrush^ brNombre = CRecursos::Pincel(Color::FromArgb(255, colorBase.R + 60 > 255 ? 255 : colorBase.R + 60,
                 colorBase.G + 60 > 255 ? 255 : colorBase.G + 60,
                 colorBase.B + 60 > 255 ? 255 : colorBase.B + 60));
             g->DrawString(nombres[i], fNombre, brNombre, (float)textoX, r.Y + 8 * escala);
-            delete brNombre;
 
-            SolidBrush^ brDetalle = gcnew SolidBrush(Color::FromArgb(200, colorBase.R, colorBase.G, colorBase.B));
+            SolidBrush^ brDetalle = CRecursos::Pincel(Color::FromArgb(200, colorBase.R, colorBase.G, colorBase.B));
             g->DrawString(descripciones[i], fDetalle, brDetalle, (float)textoX, r.Y + 28 * escala);
-            delete brDetalle;
 
             // --- Precio o "COMPRADO" ---
             int anchoEtiquetaPrecio = (int)(80 * escala);
@@ -289,24 +275,20 @@ public:
                 anchoEtiquetaPrecio, altoEtiquetaPrecio);
 
             if (yaComprado) {
-                SolidBrush^ brPrecioFondo = gcnew SolidBrush(Color::FromArgb(30, 150, 150, 150));
+                SolidBrush^ brPrecioFondo = CRecursos::Pincel(Color::FromArgb(30, 150, 150, 150));
                 g->FillRectangle(brPrecioFondo, rPrecio);
-                delete brPrecioFondo;
-                SolidBrush^ brPrecioTexto = gcnew SolidBrush(Color::FromArgb(180, 150, 150, 150));
+                SolidBrush^ brPrecioTexto = CRecursos::Pincel(Color::FromArgb(180, 150, 150, 150));
                 String^ txt = "LISTO";
                 SizeF tamTxt = g->MeasureString(txt, fDetalle);
                 g->DrawString(txt, fDetalle, brPrecioTexto, rPrecio.X + (rPrecio.Width - tamTxt.Width) / 2.0f, rPrecio.Y + (rPrecio.Height - tamTxt.Height) / 2.0f);
-                delete brPrecioTexto;
             }
             else {
                 Color colorPrecio = alcanzaMonedas ? Color::FromArgb(255, 212, 160, 23) : Color::FromArgb(255, 120, 60, 60);
-                SolidBrush^ brPrecioFondo = gcnew SolidBrush(Color::FromArgb(40, colorPrecio.R, colorPrecio.G, colorPrecio.B));
+                SolidBrush^ brPrecioFondo = CRecursos::Pincel(Color::FromArgb(40, colorPrecio.R, colorPrecio.G, colorPrecio.B));
                 g->FillRectangle(brPrecioFondo, rPrecio);
-                delete brPrecioFondo;
-                Pen^ penPrecioBorde = gcnew Pen(colorPrecio, 1);
+                Pen^ penPrecioBorde = CRecursos::Lapiz(colorPrecio, 1);
                 g->DrawRectangle(penPrecioBorde, rPrecio);
-                delete penPrecioBorde;
-                SolidBrush^ brPrecioTexto = gcnew SolidBrush(colorPrecio);
+                SolidBrush^ brPrecioTexto = CRecursos::Pincel(colorPrecio);
                 String^ txt = precios[i].ToString();
                 SizeF tamTxt = g->MeasureString(txt, fPrecio);
 
@@ -321,7 +303,6 @@ public:
                     g->DrawImage(iconoMoneda, xIconoPrecio, rPrecio.Y + (rPrecio.Height - iconoPrecioTam) / 2.0f,
                         (float)iconoPrecioTam, (float)iconoPrecioTam);
                 }
-                delete brPrecioTexto;
             }
 
             cursorY += altoItem + espacioItem;
@@ -329,9 +310,8 @@ public:
 
         cursorY += (int)(6 * escala);
 
-        Pen^ penLinea2 = gcnew Pen(Color::FromArgb(80, 212, 160, 23), 1);
+        Pen^ penLinea2 = CRecursos::Lapiz(Color::FromArgb(80, 212, 160, 23), 1);
         g->DrawLine(penLinea2, panelX + margenPanel, cursorY, panel.Right - margenPanel, cursorY);
-        delete penLinea2;
         cursorY += (int)(14 * escala);
 
         // --- Boton Cerrar tienda ---
@@ -339,26 +319,23 @@ public:
         rectCerrar = Rectangle(panelX + margenPanel, cursorY, anchoContenido, altoBoton);
         bool hoverCerrar = rectCerrar.Contains(mouseX, mouseY);
 
-        SolidBrush^ brCerrarFondo = gcnew SolidBrush(hoverCerrar
+        SolidBrush^ brCerrarFondo = CRecursos::Pincel(hoverCerrar
             ? Color::FromArgb(50, 160, 60, 30)
             : Color::FromArgb(15, 212, 160, 23));
         g->FillRectangle(brCerrarFondo, rectCerrar);
-        delete brCerrarFondo;
-        Pen^ penCerrarBorde = gcnew Pen(Color::FromArgb(255, 160, 60, 30), 1);
+        Pen^ penCerrarBorde = CRecursos::Lapiz(Color::FromArgb(255, 160, 60, 30), 1);
         g->DrawRectangle(penCerrarBorde, rectCerrar);
-        delete penCerrarBorde;
 
-        SolidBrush^ brCerrarTexto = gcnew SolidBrush(Color::FromArgb(255, 216, 205, 184));
+        SolidBrush^ brCerrarTexto = CRecursos::Pincel(Color::FromArgb(255, 216, 205, 184));
         String^ txtCerrar = "CERRAR TIENDA";
         SizeF tamCerrar = g->MeasureString(txtCerrar, fNombre);
         g->DrawString(txtCerrar, fNombre, brCerrarTexto,
             rectCerrar.X + (rectCerrar.Width - tamCerrar.Width) / 2.0f,
             rectCerrar.Y + (rectCerrar.Height - tamCerrar.Height) / 2.0f);
-        delete brCerrarTexto;
     }
 
 private:
     System::Drawing::Font^ FuenteEscalada(System::Drawing::Font^ base, float escala) {
-        return gcnew System::Drawing::Font(base->FontFamily, base->Size * escala, base->Style);
+        return CRecursos::Fuente(base->FontFamily->Name, base->Size * escala, base->Style);
     }
 };

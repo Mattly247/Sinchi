@@ -1,4 +1,5 @@
 #pragma once
+#include "Recursos.h"
 #include "Constantes.h"
 
 using namespace System;
@@ -276,9 +277,8 @@ public:
             g->DrawImage(imagen, 0, 0, anchoReal, altoReal);
         }
         else {
-            SolidBrush^ br = gcnew SolidBrush(Color::FromArgb(255, 10, 6, 20));
+            SolidBrush^ br = CRecursos::Pincel(Color::FromArgb(255, 10, 6, 20));
             g->FillRectangle(br, 0, 0, anchoReal, altoReal);
-            delete br;
         }
     }
 
@@ -466,7 +466,7 @@ private:
     // Fuente escalada: usamos el promedio de escalaX/escalaY para mantener proporcion
     System::Drawing::Font^ FuenteEscalada(System::Drawing::Font^ base) {
         float factor = (escalaX + escalaY) / 2.0f;
-        return gcnew System::Drawing::Font(base->FontFamily, base->Size * factor, base->Style);
+        return CRecursos::Fuente(base->FontFamily->Name, base->Size * factor, base->Style);
     }
 
     // Fondo
@@ -477,8 +477,8 @@ private:
             Color::FromArgb(255, 25, 10, 45));
         g->FillRectangle(grad, 0, 0, anchoReal, altoReal); delete grad;
 
-        SolidBrush^ tierra = gcnew SolidBrush(Color::FromArgb(255, 15, 8, 25));
-        g->FillRectangle(tierra, 0, (int)EscY(640), anchoReal, (int)EscY(80)); delete tierra;
+        SolidBrush^ tierra = CRecursos::Pincel(Color::FromArgb(255, 15, 8, 25));
+        g->FillRectangle(tierra, 0, (int)EscY(640), anchoReal, (int)EscY(80)); 
 
         array<Point>^ montDiseno = {
             Point(0,640),   Point(80,580),  Point(160,620),
@@ -491,8 +491,8 @@ private:
         for (int i = 0; i < montDiseno->Length; i++)
             montEsc[i] = Point((int)EscX((float)montDiseno[i].X), (int)EscY((float)montDiseno[i].Y));
 
-        SolidBrush^ mb = gcnew SolidBrush(Color::FromArgb(255, 20, 12, 35));
-        g->FillPolygon(mb, montEsc); delete mb;
+        SolidBrush^ mb = CRecursos::Pincel(Color::FromArgb(255, 20, 12, 35));
+        g->FillPolygon(mb, montEsc); 
     }
 
     // Particulas
@@ -500,28 +500,26 @@ private:
         for (int i = 0; i < CANTIDAD_PARTICULAS; i++) {
             Particula^ p = particulas[i];
             int a = (int)(p->alpha * 180);
-            SolidBrush^ br = gcnew SolidBrush(Color::FromArgb(a, 212, 160, 23));
+            SolidBrush^ br = CRecursos::Pincel(Color::FromArgb(a, 212, 160, 23));
             float tamEsc = p->tam * ((escalaX + escalaY) / 2.0f);
             g->FillRectangle(br, EscX(p->x), EscY(p->y), tamEsc, tamEsc);
-            delete br;
         }
     }
 
     // Borde andino
     void DibujarBordeAndino(Graphics^ g) {
-        Pen^ pd = gcnew Pen(colorDorado, 2 * ((escalaX + escalaY) / 2.0f));
-        Pen^ pt = gcnew Pen(colorTerracota, 1 * ((escalaX + escalaY) / 2.0f));
+        Pen^ pd = CRecursos::Lapiz(colorDorado, 2 * ((escalaX + escalaY) / 2.0f));
+        Pen^ pt = CRecursos::Lapiz(colorTerracota, 1 * ((escalaX + escalaY) / 2.0f));
         g->DrawRectangle(pd, (int)EscX(8), (int)EscY(8), (int)EscX(1264), (int)EscY(704));
         g->DrawRectangle(pt, (int)EscX(16), (int)EscY(16), (int)EscX(1248), (int)EscY(688));
         DibujarEsquinaInca(g, 20, 20, false, false);
         DibujarEsquinaInca(g, 1260, 20, true, false);
         DibujarEsquinaInca(g, 20, 700, false, true);
         DibujarEsquinaInca(g, 1260, 700, true, true);
-        delete pd; delete pt;
     }
 
     void DibujarEsquinaInca(Graphics^ g, int x, int y, bool fx, bool fy) {
-        SolidBrush^ br = gcnew SolidBrush(colorDorado);
+        SolidBrush^ br = CRecursos::Pincel(colorDorado);
         int sx = fx ? -1 : 1, sy = fy ? -1 : 1;
         array<array<int>^>^ p = {
             gcnew array<int>{1,1,1,1,0,0},
@@ -537,7 +535,6 @@ private:
                 EscX((float)(x + c * 4 * sx - (fx ? 20 : 0))),
                 EscY((float)(y + r * 4 * sy - (fy ? 20 : 0))),
                 tam, tam);
-        delete br;
     }
 
     // Menu principal: fondo = imagen fija (menu.jpeg), botones = dibujados
@@ -551,7 +548,6 @@ private:
             bool hover = (i == opcionSeleccionada);
             DibujarBotonMenu(g, opcionesMenu[i], rectOpcionesDiseno[i], hover, fMenu);
         }
-        delete fMenu;
     }
 
     // Dibuja un boton estilo "tablilla inca": panel de madera oscura,
@@ -568,48 +564,44 @@ private:
             for (int capa = 3; capa >= 1; capa--) {
                 int pad = (int)(capa * 4 * escalaProm);
                 Rectangle rGlow = Rectangle(r.X - pad, r.Y - pad, r.Width + pad * 2, r.Height + pad * 2);
-                SolidBrush^ glow = gcnew SolidBrush(Color::FromArgb(18, 255, 200, 90));
+                SolidBrush^ glow = CRecursos::Pincel(Color::FromArgb(18, 255, 200, 90));
                 g->FillRectangle(glow, rGlow);
-                delete glow;
             }
         }
 
         // Panel de fondo (madera oscura), un poco mas claro y calido en hover
-        SolidBrush^ pan = gcnew SolidBrush(hover
+        SolidBrush^ pan = CRecursos::Pincel(hover
             ? Color::FromArgb(215, 60, 42, 22)
             : Color::FromArgb(200, 38, 27, 15));
-        g->FillRectangle(pan, r); delete pan;
+        g->FillRectangle(pan, r); 
 
         // Marco doble: uno grueso oscuro-dorado por fuera, uno fino dorado brillante por dentro
-        Pen^ marcoExterior = gcnew Pen(hover ? colorSeleccion : colorTerracota, 2.5f * escalaProm);
-        g->DrawRectangle(marcoExterior, r); delete marcoExterior;
+        Pen^ marcoExterior = CRecursos::Lapiz(hover ? colorSeleccion : colorTerracota, 2.5f * escalaProm);
+        g->DrawRectangle(marcoExterior, r); 
 
         Rectangle rInterior = Rectangle(r.X + (int)(3 * escalaProm), r.Y + (int)(3 * escalaProm),
             r.Width - (int)(6 * escalaProm), r.Height - (int)(6 * escalaProm));
-        Pen^ marcoInterior = gcnew Pen(colorDorado, 1.2f * escalaProm);
-        g->DrawRectangle(marcoInterior, rInterior); delete marcoInterior;
+        Pen^ marcoInterior = CRecursos::Lapiz(colorDorado, 1.2f * escalaProm);
+        g->DrawRectangle(marcoInterior, rInterior); 
 
         // Gemas rojas en las 4 esquinas (como en el mockup)
         float tamGema = 6 * escalaProm;
-        SolidBrush^ gema = gcnew SolidBrush(hover ? Color::FromArgb(255, 230, 60, 50) : Color::FromArgb(255, 160, 40, 35));
+        SolidBrush^ gema = CRecursos::Pincel(hover ? Color::FromArgb(255, 230, 60, 50) : Color::FromArgb(255, 160, 40, 35));
         g->FillEllipse(gema, r.X - tamGema / 2, r.Y - tamGema / 2, tamGema, tamGema);
         g->FillEllipse(gema, r.X + r.Width - tamGema / 2, r.Y - tamGema / 2, tamGema, tamGema);
         g->FillEllipse(gema, r.X - tamGema / 2, r.Y + r.Height - tamGema / 2, tamGema, tamGema);
         g->FillEllipse(gema, r.X + r.Width - tamGema / 2, r.Y + r.Height - tamGema / 2, tamGema, tamGema);
-        delete gema;
 
         // Texto: dorado brillante en hover, dorado apagado en reposo, con sombra sutil
         SizeF tsz = g->MeasureString(texto, fMenu);
         float tx = r.X + (r.Width - tsz.Width) / 2.0f;
         float ty = r.Y + (r.Height - tsz.Height) / 2.0f;
 
-        SolidBrush^ sombra = gcnew SolidBrush(Color::FromArgb(140, 0, 0, 0));
+        SolidBrush^ sombra = CRecursos::Pincel(Color::FromArgb(140, 0, 0, 0));
         g->DrawString(texto, fMenu, sombra, tx + 1.5f * escalaProm, ty + 1.5f * escalaProm);
-        delete sombra;
 
-        SolidBrush^ brTexto = gcnew SolidBrush(hover ? Color::FromArgb(255, 255, 224, 130) : colorDorado);
+        SolidBrush^ brTexto = CRecursos::Pincel(hover ? Color::FromArgb(255, 255, 224, 130) : colorDorado);
         g->DrawString(texto, fMenu, brTexto, tx, ty);
-        delete brTexto;
     }
 
     // Configuracion (el titulo "CONFIGURACION" y el marco ya vienen dibujados
@@ -627,55 +619,51 @@ private:
         DibujarBotonMenu(g, "< VOLVER AL MENU", rectBotonVolverDiseno, hoverVolver, fSub);
 
         System::Drawing::Font^ fSmall = FuenteEscalada(fuenteSmall);
-        SolidBrush^ inst = gcnew SolidBrush(Color::FromArgb(120, 230, 200, 140));
+        SolidBrush^ inst = CRecursos::Pincel(Color::FromArgb(120, 230, 200, 140));
         String^ txt = "CLICK EN LA BARRA PARA AJUSTAR VOLUMEN  |  ESC - VOLVER";
         SizeF sz = g->MeasureString(txt, fSmall);
         g->DrawString(txt, fSmall, inst, (anchoReal - sz.Width) / 2.0f, EscY(600.0f));
-        delete inst; delete fSmall; delete fSub;
     }
 
     // Barra de volumen: pista hundida oscura + relleno degradado terracota->dorado
     // + marco dorado, mismo lenguaje visual que los botones de piedra.
     void DibujarBarra(Graphics^ g, int valor, Rectangle disenoRect) {
         Rectangle r = EscalarRect(disenoRect);
-        SolidBrush^ fb = gcnew SolidBrush(Color::FromArgb(200, 20, 12, 10));
-        g->FillRectangle(fb, r); delete fb;
+        SolidBrush^ fb = CRecursos::Pincel(Color::FromArgb(200, 20, 12, 10));
+        g->FillRectangle(fb, r); 
 
         int ancho = (int)(valor / 100.0f * r.Width);
         LinearGradientBrush^ rel = gcnew LinearGradientBrush(
             Point(r.X, r.Y), Point(r.X + r.Width, r.Y), colorTerracota, colorDorado);
         g->FillRectangle(rel, r.X, r.Y, ancho, r.Height); delete rel;
 
-        Pen^ bd = gcnew Pen(colorDorado, 1.4f * ((escalaX + escalaY) / 2.0f));
-        g->DrawRectangle(bd, r); delete bd;
+        Pen^ bd = CRecursos::Lapiz(colorDorado, 1.4f * ((escalaX + escalaY) / 2.0f));
+        g->DrawRectangle(bd, r); 
 
         System::Drawing::Font^ fSmall = FuenteEscalada(fuenteSmall);
         SolidBrush^ pct = gcnew SolidBrush(Color::FromArgb(255, 240, 225, 190));
         g->DrawString(valor + "%", fSmall, pct, (float)(r.X + r.Width + 10), (float)(r.Y));
-        delete pct; delete fSmall;
+        delete pct; 
     }
 
     void DibujarEtiqueta(Graphics^ g, String^ texto, int yDiseno, System::Drawing::Font^ fSub) {
-        SolidBrush^ sombra = gcnew SolidBrush(Color::FromArgb(140, 0, 0, 0));
+        SolidBrush^ sombra = CRecursos::Pincel(Color::FromArgb(140, 0, 0, 0));
         g->DrawString(texto, fSub, sombra, EscX(441.0f), EscY((float)yDiseno) + 1);
-        delete sombra;
-        SolidBrush^ br = gcnew SolidBrush(Color::FromArgb(230, 226, 190, 120));
+        SolidBrush^ br = CRecursos::Pincel(Color::FromArgb(230, 226, 190, 120));
         g->DrawString(texto, fSub, br, EscX(440.0f), EscY((float)yDiseno));
-        delete br;
     }
 
     void DibujarBoton(Graphics^ g, String^ texto, Rectangle disenoRect, bool hover) {
         Rectangle r = EscalarRect(disenoRect);
-        SolidBrush^ pan = gcnew SolidBrush(hover
+        SolidBrush^ pan = CRecursos::Pincel(hover
             ? Color::FromArgb(80, 212, 160, 23)
             : Color::FromArgb(30, 212, 160, 23));
-        g->FillRectangle(pan, r); delete pan;
-        Pen^ bd = gcnew Pen(hover ? colorDorado : colorTerracota, 1);
-        g->DrawRectangle(bd, r); delete bd;
+        g->FillRectangle(pan, r); 
+        Pen^ bd = CRecursos::Lapiz(hover ? colorDorado : colorTerracota, 1);
+        g->DrawRectangle(bd, r); 
         System::Drawing::Font^ fSmall = FuenteEscalada(fuenteSmall);
-        SolidBrush^ br = gcnew SolidBrush(hover ? colorSeleccion : colorBlanco);
+        SolidBrush^ br = CRecursos::Pincel(hover ? colorSeleccion : colorBlanco);
         g->DrawString(texto, fSmall, br, (float)(r.X + 10), (float)(r.Y + r.Height / 4));
-        delete br;
     }
 
     // Controles
@@ -704,22 +692,20 @@ private:
             Rectangle filaDiseno = Rectangle(360, cyDiseno - 2, 520, 28);
             bool hover = EscalarRect(filaDiseno).Contains(mouseX, mouseY);
 
-            SolidBrush^ brN = gcnew SolidBrush(
+            SolidBrush^ brN = CRecursos::Pincel(
                 hover ? colorSeleccion : Color::FromArgb(200, 220, 190, 130));
             g->DrawString(nombresControles[i], fSmall, brN, EscX(360.0f), EscY((float)cyDiseno));
-            delete brN;
 
             String^ teclaStr = edit ? "[ PRESIONA TECLA ]" : teclaControles[i].ToString();
             Rectangle rTecla = EscalarRect(Rectangle(680, cyDiseno - 2, 200, 28));
-            SolidBrush^ pan = gcnew SolidBrush(edit
+            SolidBrush^ pan = CRecursos::Pincel(edit
                 ? Color::FromArgb(80, 212, 160, 23)
                 : Color::FromArgb(40, 40, 30, 55));
-            g->FillRectangle(pan, rTecla); delete pan;
-            Pen^ bd = gcnew Pen(edit ? colorDorado : colorTerracota, 1);
-            g->DrawRectangle(bd, rTecla); delete bd;
-            SolidBrush^ brT = gcnew SolidBrush(edit ? colorSeleccion : colorBlanco);
+            g->FillRectangle(pan, rTecla); 
+            Pen^ bd = CRecursos::Lapiz(edit ? colorDorado : colorTerracota, 1);
+            g->DrawRectangle(bd, rTecla); 
+            SolidBrush^ brT = CRecursos::Pincel(edit ? colorSeleccion : colorBlanco);
             g->DrawString(teclaStr, fSmall, brT, (float)(rTecla.X + 5), (float)rTecla.Y);
-            delete brT;
         }
 
         // Restaura el recorte original antes de seguir dibujando el resto de la pantalla.
@@ -732,12 +718,10 @@ private:
             Rectangle pistaReal = EscalarRect(pistaDiseno);
 
             // Pista de fondo (el "riel" completo por donde se mueve el thumb)
-            SolidBrush^ brPista = gcnew SolidBrush(Color::FromArgb(90, 0, 0, 0));
+            SolidBrush^ brPista = CRecursos::Pincel(Color::FromArgb(90, 0, 0, 0));
             g->FillRectangle(brPista, pistaReal);
-            delete brPista;
-            Pen^ penPista = gcnew Pen(Color::FromArgb(80, 212, 160, 23), 1);
+            Pen^ penPista = CRecursos::Lapiz(Color::FromArgb(80, 212, 160, 23), 1);
             g->DrawRectangle(penPista, pistaReal);
-            delete penPista;
 
             // Thumb: su alto es proporcional a cuanto contenido es visible
             // respecto al total (mientras mas se desborda, mas chico el thumb).
@@ -753,14 +737,12 @@ private:
             rectScrollbarThumb = Rectangle(pistaReal.X, yThumb, pistaReal.Width, altoThumbReal);
 
             bool hoverThumb = rectScrollbarThumb.Contains(mouseX, mouseY) || arrastrandoScrollbar;
-            SolidBrush^ brThumb = gcnew SolidBrush(hoverThumb
+            SolidBrush^ brThumb = CRecursos::Pincel(hoverThumb
                 ? colorSeleccion
                 : Color::FromArgb(200, 212, 160, 23));
             g->FillRectangle(brThumb, rectScrollbarThumb);
-            delete brThumb;
-            Pen^ penThumb = gcnew Pen(colorDorado, 1);
+            Pen^ penThumb = CRecursos::Lapiz(colorDorado, 1);
             g->DrawRectangle(penThumb, rectScrollbarThumb);
-            delete penThumb;
         }
         else {
             rectScrollbarThumb = Rectangle(0, 0, 0, 0); // sin scroll, el thumb no existe en ningun lado
@@ -784,38 +766,32 @@ private:
         bool hoverV = EscalarRect(btnVDiseno).Contains(mouseX, mouseY);
         System::Drawing::Font^ fBoton = FuenteEscalada(fuenteSubtitulo);
         DibujarBotonMenu(g, "< VOLVER AL MENU", btnVDiseno, hoverV, fBoton);
-        delete fBoton;
-        delete fSmall;
     }
 
     void DibujarLineaCredito(Graphics^ g, String^ rol, String^ nombre, int y, System::Drawing::Font^ fSmall) {
-        SolidBrush^ sombra = gcnew SolidBrush(Color::FromArgb(150, 0, 0, 0));
+        SolidBrush^ sombra = CRecursos::Pincel(Color::FromArgb(150, 0, 0, 0));
         g->DrawString(rol + ":", fSmall, sombra, EscX(351.0f), EscY((float)y) + 1);
         g->DrawString(nombre, fSmall, sombra, EscX(601.0f), EscY((float)y) + 1);
-        delete sombra;
 
-        SolidBrush^ brR = gcnew SolidBrush(Color::FromArgb(230, 210, 165, 90));
-        SolidBrush^ brN = gcnew SolidBrush(Color::FromArgb(255, 240, 225, 190));
+        SolidBrush^ brR = CRecursos::Pincel(Color::FromArgb(230, 210, 165, 90));
+        SolidBrush^ brN = CRecursos::Pincel(Color::FromArgb(255, 240, 225, 190));
         g->DrawString(rol + ":", fSmall, brR, EscX(350.0f), EscY((float)y));
         g->DrawString(nombre, fSmall, brN, EscX(600.0f), EscY((float)y));
-        delete brR; delete brN;
     }
 
     void DibujarPanelCentral(Graphics^ g, String^ titulo) {
         Rectangle rPanel = EscalarRect(Rectangle(30, 80, 1220, 560));
-        SolidBrush^ pan = gcnew SolidBrush(Color::FromArgb(180, 10, 6, 25));
-        g->FillRectangle(pan, rPanel); delete pan;
-        Pen^ bd = gcnew Pen(colorDorado, 1);
-        g->DrawRectangle(bd, rPanel); delete bd;
+        SolidBrush^ pan = CRecursos::Pincel(Color::FromArgb(180, 10, 6, 25));
+        g->FillRectangle(pan, rPanel); 
+        Pen^ bd = CRecursos::Lapiz(colorDorado, 1);
+        g->DrawRectangle(bd, rPanel); 
 
         System::Drawing::Font^ fSub = FuenteEscalada(fuenteSubtitulo);
-        SolidBrush^ brT = gcnew SolidBrush(colorDorado);
+        SolidBrush^ brT = CRecursos::Pincel(colorDorado);
         SizeF ts = g->MeasureString(titulo, fSub);
         g->DrawString(titulo, fSub, brT, (anchoReal - ts.Width) / 2.0f, EscY(110.0f));
-        delete brT;
 
-        Pen^ lin = gcnew Pen(Color::FromArgb(100, 212, 160, 23), 1);
+        Pen^ lin = CRecursos::Lapiz(Color::FromArgb(100, 212, 160, 23), 1);
         g->DrawLine(lin, (int)EscX(350), (int)EscY(155), (int)EscX(930), (int)EscY(155));
-        delete lin;
     }
 };
