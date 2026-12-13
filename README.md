@@ -25,6 +25,9 @@ Ambientado en el Tawantinsuyu, sigue a **Kusi**, que deserta del sistema imperia
 | Esc | Pausa |
 | X / O | Avanzar / omitir la historia |
 
+## Configuración (`FILES/PARAMETERS.txt`)
+Archivo de texto con 6 parámetros del juego (`CLAVE=valor`): vida máxima de Kusi, daño de los chasquis, vida de los arariwas, rondas del nivel 2, arqueros por ronda y vida del Sacerdote. Se lee al iniciar y se vuelve a escribir; si falta, tiene una línea mal escrita o un valor fuera de rango, el juego muestra un aviso y usa el valor por defecto.
+
 ## Diseño
 Programación orientada a objetos con herencia y polimorfismo: `CEntidad` (abstracta) → `CPersonaje` → `CJugador`, `CHermana`; `CEnemigo` → `CChasqui`, `CArariwa`, `CArariwaArquero`, `CSacerdote`; `CMapa` → `MapaNivel1`, `MapaNivel2`, `MapaNivel3`. Cada nivel tiene su propio administrador (`CGameManager`, `CGameManager2`, `CGameManager3`), y `MyForm` coordina historia, música y transiciones.
 

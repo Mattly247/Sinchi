@@ -118,6 +118,7 @@
     <ClInclude Include="Camara.h" />
     <ClInclude Include="Camayoc.h" />
     <ClInclude Include="Chasqui.h" />
+    <ClInclude Include="Configuracion.h" />
     <ClInclude Include="Constantes.h" />
     <ClInclude Include="EfectoEmbestidaKusi.h" />
     <ClInclude Include="Enemigo.h" />

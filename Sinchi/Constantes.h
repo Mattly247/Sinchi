@@ -26,17 +26,17 @@ const int NIVEL2_LIMITE_Y_ABAJO = 800;
 // Atributos del Enemigo del Nivel 2 (Arariwa)
 const int VELOCIDAD_ARARIWA = 6;
 const int DANO_ARARIWA = 15;
-const int VIDA_ARARIWA = 30; 
+int VIDA_ARARIWA = 30; // configurable en FILES/PARAMETERS.txt
 
 // Comportamiento de "rodeo": cuando un Arariwa esta cerca de Kusi, en vez
 const int DISTANCIA_ACTIVAR_RODEO = 150; // debajo de esta distancia, empieza a rodear en vez de ir directo
 const int RADIO_RODEO_ARARIWA = 70;      // que tan lejos de Kusi se mantiene mientras rodea
 
 // El Nivel 2 tiene varias rondas de enemigos: al morir los 3 de una ronda, aparece la siguiente, hasta completar RONDAS_TOTALES_NIVEL2.
-const int RONDAS_TOTALES_NIVEL2 = 4;
+int RONDAS_TOTALES_NIVEL2 = 4; // configurable en FILES/PARAMETERS.txt
 
 // Arariwa Arquero 
-const int CANTIDAD_ARQUEROS_POR_RONDA = 2;
+int CANTIDAD_ARQUEROS_POR_RONDA = 2; // configurable en FILES/PARAMETERS.txt
 const int DISTANCIA_OBJETIVO_ARQUERO = 600;  // distancia que intenta mantener de Kusi
 const int FRAMES_DISPARO_ARQUERO = 120;       // 2 segundos entre flechas
 const int DANO_FLECHA_ARARIWA = 12;
@@ -54,7 +54,7 @@ const int NIVEL3_LIMITE_Y_ABAJO = 500;
 const int VELOCIDAD_SACERDOTE = 5;
 const int DANO_SACERDOTE = 15;
 const int FRAMES_DISPARO_SACERDOTE = 50; 
-const int VIDA_SACERDOTE = 60; 
+int VIDA_SACERDOTE = 60; // configurable en FILES/PARAMETERS.txt
 
 // Ataque definitivo del Sacerdote
 const int UMBRAL_ATAQUE_DEFINITIVO_PORCENTAJE = 15;
@@ -77,7 +77,7 @@ const int FRAMES_COOLDOWN_EMBESTIDA_KUSI = 300; // 5 segundos antes de poder vol
 // Atributos y Mecanicas del Jugador (Kusi)
 const int VELOCIDAD_JUGADOR = 8;
 const int VELOCIDAD_CORRER = 15;
-const int VIDA_MAX = 100;
+int VIDA_MAX = 100; // configurable en FILES/PARAMETERS.txt
 const int FRAMES_INMUNIDAD = 60; // 1 segundo 
 
 // Atributos de la Hermana (Cusi Coyllur)
@@ -87,7 +87,7 @@ const int RETRASO_HERMANA = 5; // frames de retraso al seguir a Kusi
 
 // Atributos del Enemigo (Chasqui)
 const int VELOCIDAD_CHASQUI = 14;
-const int DANO_CHASQUI = 10;
+int DANO_CHASQUI = 10; // configurable en FILES/PARAMETERS.txt
 
 // Atributos del proyectil de la Huaraca (piedra lanzada)
 const int VELOCIDAD_PROYECTIL = 24; 

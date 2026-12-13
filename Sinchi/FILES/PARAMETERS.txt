@@ -1,0 +1,8 @@
+# Sinchi - parametros de configuracion
+# Formato: CLAVE=valor. El juego lo lee y lo reescribe al iniciar.
+VIDA_MAX=100
+DANO_CHASQUI=10
+VIDA_ARARIWA=30
+RONDAS_TOTALES_NIVEL2=4
+CANTIDAD_ARQUEROS_POR_RONDA=2
+VIDA_SACERDOTE=60

@@ -33,8 +33,7 @@ private:
     static const int CANTIDAD_ARARIWAS = 3;
     array<CArariwa^>^ arariwas;
 
-    // Arreglo fijo de 2 Arariwas Arqueros (a distancia).
-    static const int CANTIDAD_ARQUEROS = CANTIDAD_ARQUEROS_POR_RONDA;
+    // Arariwas Arqueros (a distancia); la cantidad viene de PARAMETERS.txt.
     array<CArariwaArquero^>^ arqueros;
 
     // Flechas de los arqueros (sprite estatico flecha.png).
@@ -88,7 +87,7 @@ public:
         timerNotificacionObjetivo = FRAMES_NOTIFICACION_OBJETIVO;
         rondaActual = 1;
         arariwas = gcnew array<CArariwa^>(CANTIDAD_ARARIWAS);
-        arqueros = gcnew array<CArariwaArquero^>(CANTIDAD_ARQUEROS);
+        arqueros = gcnew array<CArariwaArquero^>(CANTIDAD_ARQUEROS_POR_RONDA);
         flechas = gcnew array<CProyectil^>(MAX_FLECHAS);
         proyectiles = gcnew array<CProyectil^>(MAX_PROYECTILES);
 
@@ -210,7 +209,7 @@ public:
         if (maxX > MAPA2_ANCHO - SPRITE_ANCHO) maxX = MAPA2_ANCHO - SPRITE_ANCHO;
         if (maxX < minX) maxX = minX;
 
-        for (int i = 0; i < CANTIDAD_ARQUEROS; i++) {
+        for (int i = 0; i < CANTIDAD_ARQUEROS_POR_RONDA; i++) {
             int x = rng->Next(minX, maxX + 1);
             int y = alturasArqueros[i % alturasArqueros->Length];
             int offsetDistancia = offsetsDistanciaArqueros[i % offsetsDistanciaArqueros->Length];
@@ -335,7 +334,7 @@ public:
                     arariwas[i]->recibirDano(danoBase + danoComprado);
                 }
             }
-            for (int i = 0; i < CANTIDAD_ARQUEROS; i++) {
+            for (int i = 0; i < CANTIDAD_ARQUEROS_POR_RONDA; i++) {
                 if (arqueros[i]->Activo && areaGolpe.IntersectsWith(arqueros[i]->getHitbox())) {
                     arqueros[i]->recibirDano(danoBase + danoComprado);
                 }
@@ -372,7 +371,7 @@ public:
 
                 // Colision con cada Arquero vivo (si no choco ya con un Arariwa).
                 if (!yaChoco) {
-                    for (int j = 0; j < CANTIDAD_ARQUEROS; j++) {
+                    for (int j = 0; j < CANTIDAD_ARQUEROS_POR_RONDA; j++) {
                         if (arqueros[j]->Activo && proyectiles[i]->getHitbox().IntersectsWith(arqueros[j]->getHitbox())) {
                             arqueros[j]->recibirDano(danoBase + danoComprado);
                             proyectiles[i]->Activo = false;
@@ -407,7 +406,7 @@ public:
 
         // --- IA DE LOS ARQUEROS ---
         int arquerosVivos = 0;
-        for (int i = 0; i < CANTIDAD_ARQUEROS; i++) {
+        for (int i = 0; i < CANTIDAD_ARQUEROS_POR_RONDA; i++) {
             if (!arqueros[i]->Activo) continue;
             arquerosVivos++;
 
@@ -483,7 +482,7 @@ public:
             arariwas[i]->dibujar(g, camaraOffsetX);
         }
 
-        for (int i = 0; i < CANTIDAD_ARQUEROS; i++) {
+        for (int i = 0; i < CANTIDAD_ARQUEROS_POR_RONDA; i++) {
             arqueros[i]->dibujar(g, camaraOffsetX);
         }
 
@@ -515,10 +514,10 @@ public:
         for (int i = 0; i < CANTIDAD_ARARIWAS; i++) {
             if (arariwas[i]->Activo) enemigosVivosParaHUD++;
         }
-        for (int i = 0; i < CANTIDAD_ARQUEROS; i++) {
+        for (int i = 0; i < CANTIDAD_ARQUEROS_POR_RONDA; i++) {
             if (arqueros[i]->Activo) enemigosVivosParaHUD++;
         }
-        int enemigosTotalParaHUD = CANTIDAD_ARARIWAS + CANTIDAD_ARQUEROS;
+        int enemigosTotalParaHUD = CANTIDAD_ARARIWAS + CANTIDAD_ARQUEROS_POR_RONDA;
         hud->DibujarContadorEnemigos(g, enemigosVivosParaHUD, enemigosTotalParaHUD, rondaActual, RONDAS_TOTALES_NIVEL2, anchoVentana, altoVentana);
 
         //  Menu de pausa (encima de todo lo demas), mismos elementos que el Nivel 1 ---
