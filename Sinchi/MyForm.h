@@ -28,6 +28,35 @@ namespace JUEGOH2 {
         // SCORES.bin, para no pedir el nombre dos veces por la misma partida.
         Object^ nivelConDerrotaRegistrada;
 
+        // Nivel que se esta jugando ahora. Los 3 niveles heredan de
+        // CNivelBase, asi que el resto de MyForm los trata igual
+        // (polimorfismo) sin preguntar cual es.
+        CNivelBase^ NivelActivo() {
+            if (nivelActual == 1) return gameManager;
+            if (nivelActual == 2) return gameManager2;
+            return gameManager3;
+        }
+
+        // Pasa a "destino" lo que Kusi tenia en "origen": mejoras,
+        // monedas, coca, muna, dano comprado y vida.
+        static void HeredarEstado(CNivelBase^ destino, CNivelBase^ origen) {
+            destino->HeredarDeNivel1(origen->TieneHuaracaJugador, origen->TieneGolpeJugador,
+                origen->MonedasJugador, origen->HojasCocaJugador, origen->InfusionesMunaJugador,
+                origen->DanoCompradoJugador, origen->VidaJugador);
+        }
+
+        // Un fotograma del nivel activo + deteccion de YOU LOST.
+        void ActualizarNivelActivo(int w, int h) {
+            CNivelBase^ nivel = NivelActivo();
+            nivel->actualizarCiclo(w, h);
+
+            // YOU LOST: Kusi se quedo sin vida en este nivel
+            if (!nivel->JugadorVivo && nivelConDerrotaRegistrada != nivel) {
+                nivelConDerrotaRegistrada = nivel;
+                RegistrarFinDePartida(false, nivelActual, nivel->MonedasJugador, 0);
+            }
+        }
+
         // Fin de partida (YOU WIN o YOU LOST): calcula el puntaje, pide el
         // nombre, lo guarda en FILES/SCORES.bin y muestra el ranking.
         // Puntaje = VALOR_NIVEL por cada nivel completado + monedas
@@ -495,13 +524,7 @@ namespace JUEGOH2 {
                 menu->Actualizar();
             }
             else if (nivelActual == 1) {
-                gameManager->actualizarCiclo(w, h);
-
-                // YOU LOST: Kusi se quedo sin vida en este nivel
-                if (!gameManager->JugadorVivo && nivelConDerrotaRegistrada != gameManager) {
-                    nivelConDerrotaRegistrada = gameManager;
-                    RegistrarFinDePartida(false, 1, gameManager->MonedasJugador, 0);
-                }
+                ActualizarNivelActivo(w, h);
 
                 // Nivel 1 completado: pasa AUTOMATICAMENTE al Nivel 2 (sin
                 // esperar ninguna tecla), pero primero muestra las imagenes
@@ -509,20 +532,13 @@ namespace JUEGOH2 {
                 if (gameManager->NivelTerminado) {
                     nivelActual = 2;
                     gameManager2 = gcnew CGameManager2();
-                    gameManager2->HeredarDeNivel1(gameManager->TieneHuaracaJugador, gameManager->TieneGolpeJugador,
-                        gameManager->MonedasJugador, gameManager->HojasCocaJugador, gameManager->InfusionesMunaJugador, gameManager->DanoCompradoJugador, gameManager->VidaJugador);
+                    HeredarEstado(gameManager2, gameManager);
 
                     IniciarSecuenciaHistoria(nullptr, 12, 14, AccionTrasHistoria::MostrarTransicionNivel1, "Musica\\cierre1_inicio2.mp3");
                 }
             }
             else if (nivelActual == 2) {
-                gameManager2->actualizarCiclo(w, h);
-
-                // YOU LOST: Kusi se quedo sin vida en este nivel
-                if (!gameManager2->JugadorVivo && nivelConDerrotaRegistrada != gameManager2) {
-                    nivelConDerrotaRegistrada = gameManager2;
-                    RegistrarFinDePartida(false, 2, gameManager2->MonedasJugador, 0);
-                }
+                ActualizarNivelActivo(w, h);
 
                 // Nivel 2 completado: espera 1 segundo (para que se note el
                 // golpe final) antes de pasar a las imagenes 20-24 y luego
@@ -538,21 +554,14 @@ namespace JUEGOH2 {
                         timerEsperaTrasNivel2 = -1;
                         nivelActual = 3;
                         gameManager3 = gcnew CGameManager3();
-                        gameManager3->HeredarDeNivel1(gameManager2->TieneHuaracaJugador, gameManager2->TieneGolpeJugador,
-                            gameManager2->MonedasJugador, gameManager2->HojasCocaJugador, gameManager2->InfusionesMunaJugador, gameManager2->DanoCompradoJugador, gameManager2->VidaJugador);
+                        HeredarEstado(gameManager3, gameManager2);
 
                         IniciarSecuenciaHistoria(nullptr, 20, 24, AccionTrasHistoria::MostrarTransicionNivel2, "Musica\\cierre2_inicio3.mp3");
                     }
                 }
             }
             else {
-                gameManager3->actualizarCiclo(w, h);
-
-                // YOU LOST: Kusi se quedo sin vida en este nivel
-                if (!gameManager3->JugadorVivo && nivelConDerrotaRegistrada != gameManager3) {
-                    nivelConDerrotaRegistrada = gameManager3;
-                    RegistrarFinDePartida(false, 3, gameManager3->MonedasJugador, 0);
-                }
+                ActualizarNivelActivo(w, h);
 
                 // Nivel 3 completado (Sacerdote derrotado): misma espera de
                 // 1 segundo antes de mostrar las imagenes 30-37.
@@ -685,14 +694,8 @@ namespace JUEGOH2 {
             if (!menu->quiereJugar) {
                 menu->Dibujar(g);
             }
-            else if (nivelActual == 1) {
-                gameManager->renderizarEscena(g, this->ClientSize.Width, this->ClientSize.Height);
-            }
-            else if (nivelActual == 2) {
-                gameManager2->renderizarEscena(g, this->ClientSize.Width, this->ClientSize.Height);
-            }
             else {
-                gameManager3->renderizarEscena(g, this->ClientSize.Width, this->ClientSize.Height);
+                NivelActivo()->renderizarEscena(g, this->ClientSize.Width, this->ClientSize.Height);
             }
 
             buffer->Render(e->Graphics);
@@ -717,45 +720,25 @@ namespace JUEGOH2 {
             if (!menu->quiereJugar) {
                 menu->ProcesarTeclado(e);
             }
-            else if (nivelActual == 1) {
-                gameManager->registrarTeclaAbajo((int)e->KeyCode);
-            }
-            else if (nivelActual == 2) {
-                gameManager2->registrarTeclaAbajo((int)e->KeyCode);
-            }
             else {
-                gameManager3->registrarTeclaAbajo((int)e->KeyCode);
+                NivelActivo()->registrarTeclaAbajo((int)e->KeyCode);
             }
         }
 
         System::Void MyForm_KeyUp(System::Object^ sender, System::Windows::Forms::KeyEventArgs^ e) {
             if (!menu->quiereJugar) return;
 
-            if (nivelActual == 1) {
-                gameManager->registrarTeclaArriba((int)e->KeyCode);
-            }
-            else if (nivelActual == 2) {
-                gameManager2->registrarTeclaArriba((int)e->KeyCode);
-            }
-            else {
-                gameManager3->registrarTeclaArriba((int)e->KeyCode);
-            }
+            NivelActivo()->registrarTeclaArriba((int)e->KeyCode);
         }
 
         System::Void MyForm_MouseMove(System::Object^ sender, System::Windows::Forms::MouseEventArgs^ e) {
             if (!menu->quiereJugar) {
                 menu->ProcesarMouseMove(e);
             }
-            else if (nivelActual == 1) {
+            else {
                 // Mientras se esta jugando, el mouse tambien se usa para el
                 // hover de los botones del menu de pausa (Reanudar / Salir).
-                gameManager->ActualizarMousePausa(e->X, e->Y);
-            }
-            else if (nivelActual == 2) {
-                gameManager2->ActualizarMousePausa(e->X, e->Y);
-            }
-            else {
-                gameManager3->ActualizarMousePausa(e->X, e->Y);
+                NivelActivo()->ActualizarMousePausa(e->X, e->Y);
             }
         }
 
@@ -825,8 +808,7 @@ namespace JUEGOH2 {
                         // Nivel 1 la primera vez. Se vuelve a leer desde ahi,
                         // en vez de asumir valores fijos.
                         gameManager2 = gcnew CGameManager2();
-                        gameManager2->HeredarDeNivel1(gameManager->TieneHuaracaJugador, gameManager->TieneGolpeJugador,
-                            gameManager->MonedasJugador, gameManager->HojasCocaJugador, gameManager->InfusionesMunaJugador, gameManager->DanoCompradoJugador, gameManager->VidaJugador);
+                        HeredarEstado(gameManager2, gameManager);
                     }
                 }
                 else {
@@ -851,8 +833,7 @@ namespace JUEGOH2 {
                     bool quiereReiniciar = gameManager3->ProcesarClickDerrota(e->X, e->Y);
                     if (quiereReiniciar) {
                         gameManager3 = gcnew CGameManager3();
-                        gameManager3->HeredarDeNivel1(gameManager2->TieneHuaracaJugador, gameManager2->TieneGolpeJugador,
-                            gameManager2->MonedasJugador, gameManager2->HojasCocaJugador, gameManager2->InfusionesMunaJugador, gameManager2->DanoCompradoJugador, gameManager2->VidaJugador);
+                        HeredarEstado(gameManager3, gameManager2);
                     }
                 }
                 else {
