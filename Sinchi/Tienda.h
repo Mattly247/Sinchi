@@ -86,7 +86,7 @@ public:
         mouseX = 0;
         mouseY = 0;
 
-        try { iconoMoneda = Image::FromFile("moneda.png"); }
+        try { iconoMoneda = Image::FromFile("Imagenes\\Sprites\\moneda.png"); }
         catch (...) { iconoMoneda = nullptr; }
 
         fuenteTitulo = gcnew System::Drawing::Font("Courier New", 20, FontStyle::Bold);
