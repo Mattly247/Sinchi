@@ -4,6 +4,7 @@
 #include "Jugador.h"
 #include "Camara.h"
 #include "HUD.h"
+#include "Proyectil.h"
 
 using namespace System;
 using namespace System::Drawing;
@@ -55,6 +56,44 @@ protected:
             if (vidaNueva > VIDA_MAX) vidaNueva = VIDA_MAX;
             jugador->Vida = vidaNueva;
             infusionesMuna--;
+        }
+    }
+
+    // Sprites de Kusi que usan los 3 niveles y la piedra de la huaraca.
+    // Cada uno se carga por separado: si falta un archivo, los demas
+    // se cargan igual (CJugador ya valida sprite == nullptr al dibujar).
+    void CargarSpritesKusi() {
+        try { jugador->SpriteCaminar = CRecursos::Imagen("Imagenes\\Sprites\\kusi\\walk_kusi.png"); } catch (...) {}
+        try { jugador->SpriteCorrer = CRecursos::Imagen("Imagenes\\Sprites\\kusi\\run_kusi.png"); } catch (...) {}
+        try { jugador->SpriteSaltar = CRecursos::Imagen("Imagenes\\Sprites\\kusi\\jump_kusi.png"); } catch (...) {}
+        try { jugador->SpriteDisparar = CRecursos::Imagen("Imagenes\\Sprites\\kusi\\shoot.png"); } catch (...) {}
+        try { spritePiedraKusi = CRecursos::Imagen("Imagenes\\Sprites\\kusi\\piedra_kusi.png"); }
+        catch (...) { spritePiedraKusi = nullptr; }
+    }
+
+    // Direccion de la piedra segun la fila del sprite de Kusi
+    // (0 arriba, 1 izquierda, 2 abajo, 3 derecha).
+    static Direccion DireccionSegunFila(int fila) {
+        switch (fila) {
+        case 0: return Direccion::Arriba;
+        case 1: return Direccion::Izquierda;
+        case 3: return Direccion::Derecha;
+        default: return Direccion::Abajo;
+        }
+    }
+
+    // Huaraca: lanza una piedra en el primer espacio libre del arreglo.
+    // Si todos estan ocupados, el disparo se ignora hasta que se libere uno.
+    void LanzarPiedra(array<CProyectil^>^ piedras) {
+        Direccion direccion = DireccionSegunFila(jugador->IndexFila);
+        for (int i = 0; i < piedras->Length; i++) {
+            if (piedras[i] == nullptr || !piedras[i]->Activo) {
+                piedras[i] = gcnew CProyectil(jugador->MundoX, jugador->MundoY, direccion);
+                // piedra_kusi.png: 1 frame, 16x16 logico (32x32 en pantalla)
+                piedras[i]->ConfigurarSprite(spritePiedraKusi, 0, 1, 1);
+                piedras[i]->ConfigurarTamano(16, 16);
+                return;
+            }
         }
     }
 

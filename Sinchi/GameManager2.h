@@ -87,10 +87,6 @@ public:
         danoComprado = 0;
 
         try {
-            jugador->SpriteCaminar = CRecursos::Imagen("Imagenes\\Sprites\\kusi\\walk_kusi.png");
-            jugador->SpriteCorrer = CRecursos::Imagen("Imagenes\\Sprites\\kusi\\run_kusi.png");
-            jugador->SpriteSaltar = CRecursos::Imagen("Imagenes\\Sprites\\kusi\\jump_kusi.png");
-            jugador->SpriteDisparar = CRecursos::Imagen("Imagenes\\Sprites\\kusi\\shoot.png");
             jugador->SpriteGolpe = CRecursos::Imagen("Imagenes\\Sprites\\kusi\\golpe_kusi.png");
         }
         catch (...) {
@@ -98,8 +94,7 @@ public:
             // (CJugador ya valida sprite == nullptr antes de dibujar).
         }
 
-        try { spritePiedraKusi = CRecursos::Imagen("Imagenes\\Sprites\\kusi\\piedra_kusi.png"); }
-        catch (...) { spritePiedraKusi = nullptr; }
+        CargarSpritesKusi(); // caminar, correr, saltar, disparar y piedra (CNivelBase)
 
         try { spriteFlecha = CRecursos::Imagen("Imagenes\\Sprites\\arariwa\\flecha_arariwa.png"); }
         catch (...) { spriteFlecha = nullptr; }
@@ -224,27 +219,9 @@ public:
         }
     }
 
-    // Convierte jugador->IndexFila a la Direccion hacia donde debe volar
-    // la piedra. Busca el primer slot libre en "proyectiles" y crea ahi
-    // un nuevo CProyectil. Mismo patron que GameManager.h (Nivel 1).
+    // Huaraca: la logica comun esta en CNivelBase::LanzarPiedra.
     void DispararHuaraca() {
-        Direccion direccionDisparo;
-        switch (jugador->IndexFila) {
-        case 0: direccionDisparo = Direccion::Arriba;    break;
-        case 1: direccionDisparo = Direccion::Izquierda; break;
-        case 3: direccionDisparo = Direccion::Derecha;   break;
-        case 2:
-        default: direccionDisparo = Direccion::Abajo;    break;
-        }
-
-        for (int i = 0; i < MAX_PROYECTILES; i++) {
-            if (proyectiles[i] == nullptr || !proyectiles[i]->Activo) {
-                proyectiles[i] = gcnew CProyectil(jugador->MundoX, jugador->MundoY, direccionDisparo);
-                proyectiles[i]->ConfigurarSprite(spritePiedraKusi, 0, 1, 1);
-                proyectiles[i]->ConfigurarTamano(16, 16);
-                return;
-            }
-        }
+        LanzarPiedra(proyectiles);
     }
 
     virtual void actualizarCiclo(int anchoVentana, int altoVentana) override {

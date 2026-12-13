@@ -180,10 +180,6 @@ public:
 
         // Sprites de Kusi
         try {
-            jugador->SpriteCaminar = CRecursos::Imagen("Imagenes\\Sprites\\kusi\\walk_kusi.png");
-            jugador->SpriteCorrer = CRecursos::Imagen("Imagenes\\Sprites\\kusi\\run_kusi.png");
-            jugador->SpriteSaltar = CRecursos::Imagen("Imagenes\\Sprites\\kusi\\jump_kusi.png");
-            jugador->SpriteDisparar = CRecursos::Imagen("Imagenes\\Sprites\\kusi\\shoot.png");
             jugador->SpriteEmbestida = CRecursos::Imagen("Imagenes\\Sprites\\kusi\\embestida_kusi.png");
             jugador->SpriteEfectoEmbestida = CRecursos::Imagen(
                 "Imagenes\\Sprites\\kusi\\efecto_embestida_kusi.png"
@@ -191,8 +187,7 @@ public:
         }
         catch (...) {}
 
-        try { spritePiedraKusi = CRecursos::Imagen("Imagenes\\Sprites\\kusi\\piedra_kusi.png"); }
-        catch (...) { spritePiedraKusi = nullptr; }
+        CargarSpritesKusi(); // caminar, correr, saltar, disparar y piedra (CNivelBase)
 
         // Sacerdote
         int sacerdoteX = MAPA3_ANCHO - 250;
@@ -256,22 +251,9 @@ public:
         }
     }
 
+    // Huaraca: la logica comun esta en CNivelBase::LanzarPiedra.
     void DispararHuaraca() {
-        Direccion dir;
-        switch (jugador->IndexFila) {
-        case 0: dir = Direccion::Arriba;    break;
-        case 1: dir = Direccion::Izquierda; break;
-        case 3: dir = Direccion::Derecha;   break;
-        default: dir = Direccion::Abajo;    break;
-        }
-        for (int i = 0; i < MAX_PROYECTILES_KUSI; i++) {
-            if (proyectilesKusi[i] == nullptr || !proyectilesKusi[i]->Activo) {
-                proyectilesKusi[i] = gcnew CProyectil(jugador->MundoX, jugador->MundoY, dir);
-                proyectilesKusi[i]->ConfigurarSprite(spritePiedraKusi, 0, 1, 1);
-                proyectilesKusi[i]->ConfigurarTamano(16, 16);
-                return;
-            }
-        }
+        LanzarPiedra(proyectilesKusi);
     }
 
     int BuscarEspacioProyectilSacerdote() {

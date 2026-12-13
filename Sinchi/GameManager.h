@@ -121,10 +121,6 @@ public:
 
     void CargarSprites() {
         try {
-            jugador->SpriteCaminar = CRecursos::Imagen("Imagenes\\Sprites\\kusi\\walk_kusi.png");
-            jugador->SpriteCorrer = CRecursos::Imagen("Imagenes\\Sprites\\kusi\\run_kusi.png");
-            jugador->SpriteSaltar = CRecursos::Imagen("Imagenes\\Sprites\\kusi\\jump_kusi.png");
-            jugador->SpriteDisparar = CRecursos::Imagen("Imagenes\\Sprites\\kusi\\shoot.png");
             jugador->SpriteGolpe = CRecursos::Imagen("Imagenes\\Sprites\\kusi\\golpe_kusi.png");
 
             hermana->SpriteCaminar = CRecursos::Imagen("Imagenes\\Sprites\\hermana\\walk_hermana.png");
@@ -136,8 +132,7 @@ public:
             // (CJugador/CHermana ya validan sprite == nullptr antes de dibujar).
         }
 
-        try { spritePiedraKusi = CRecursos::Imagen("Imagenes\\Sprites\\kusi\\piedra_kusi.png"); }
-        catch (...) { spritePiedraKusi = nullptr; }
+        CargarSpritesKusi(); // caminar, correr, saltar, disparar y piedra (CNivelBase)
     }
 
     void CrearChasquis() {
@@ -190,35 +185,9 @@ public:
         }
     }
 
-    // Convierte jugador->IndexFila (convencion de fila del sprite: 0=Arriba,
-    // 1=Izquierda, 2=Abajo, 3=Derecha) a la Direccion hacia donde debe
-    // volar la piedra. Busca el primer slot libre en "proyectiles" y crea
-    // ahi un nuevo CProyectil saliendo desde la posicion actual de Kusi.
+    // Huaraca: la logica comun esta en CNivelBase::LanzarPiedra.
     void DispararHuaraca() {
-        Direccion direccionDisparo;
-        switch (jugador->IndexFila) {
-        case 0: direccionDisparo = Direccion::Arriba;    break;
-        case 1: direccionDisparo = Direccion::Izquierda; break;
-        case 3: direccionDisparo = Direccion::Derecha;   break;
-        case 2:
-        default: direccionDisparo = Direccion::Abajo;    break;
-        }
-
-        for (int i = 0; i < MAX_PROYECTILES; i++) {
-            if (proyectiles[i] == nullptr || !proyectiles[i]->Activo) {
-                proyectiles[i] = gcnew CProyectil(jugador->MundoX, jugador->MundoY, direccionDisparo);
-                // piedra_kusi.png: imagen estatica (1 columna, 1 fila).
-                // Tamano proporcional: Kusi mide 64x64 logico (128x128 en
-                // pantalla); 16x16 logico (32x32 en pantalla) es una piedra
-                // pequena y realista en comparacion, no del mismo porte
-                // que el personaje. PARA TANTEAR: ajusta estos 2 numeros.
-                proyectiles[i]->ConfigurarSprite(spritePiedraKusi, 0, 1, 1);
-                proyectiles[i]->ConfigurarTamano(16, 16);
-                return; // solo un slot libre por disparo
-            }
-        }
-        // Si los MAX_PROYECTILES ya estan ocupados, este disparo simplemente
-        // se ignora hasta que alguno de los anteriores se desactive.
+        LanzarPiedra(proyectiles);
     }
 
     virtual void registrarTeclaAbajo(int keyCode) override {
