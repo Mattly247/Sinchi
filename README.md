@@ -52,9 +52,9 @@ El curso permitía IA con bitácora obligatoria; todo fue revisado y adaptado po
 
 ## Equipo
 Trabajo grupal del curso Algoritmos (UPC):
-- Jheyson Salcedo (u20251o850)
-- Mathias Lazo (u20251k078)
-- Maricel Modesto (u20251j569)
+- [Jheyson Salcedo](https://github.com/jheysonsalcedo21-dot) (u20251o850)
+- [Mathias Lazo](https://github.com/Mattly247) (u20251k078)
+- [Maricel Modesto](https://github.com/wonhiix) (u20251j569)
 
 Antes de esta versión en Windows Forms, el juego tuvo una primera versión en consola durante el ciclo.
 
