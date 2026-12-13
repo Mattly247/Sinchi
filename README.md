@@ -32,7 +32,10 @@ Archivo de texto con 6 parámetros del juego (`CLAVE=valor`): vida máxima de Ku
 Archivo binario con el ranking (nombre, puntaje, fecha, resultado y nivel alcanzado). Al terminar cada partida, con **YOU WIN** o **YOU LOST**, el juego pide el nombre, guarda el registro y muestra una ventana con el top 10. Puntaje: 300 por cada nivel completado, más las monedas, más la vida restante si se gana. Si el archivo está dañado, se avisa, se guarda una copia y se empieza un ranking nuevo.
 
 ## Diseño
-Programación orientada a objetos con herencia y polimorfismo: `CEntidad` (abstracta) → `CPersonaje` → `CJugador`, `CHermana`; `CEnemigo` → `CChasqui`, `CArariwa`, `CArariwaArquero`, `CSacerdote`; `CMapa` → `MapaNivel1`, `MapaNivel2`, `MapaNivel3`. Cada nivel tiene su propio administrador (`CGameManager`, `CGameManager2`, `CGameManager3`), y `MyForm` coordina historia, música y transiciones.
+Programación orientada a objetos con herencia y polimorfismo:
+- `CEntidad` (abstracta) → `CPersonaje` → `CJugador`, `CHermana`; `CEnemigo` → `CChasqui`, `CArariwa`, `CArariwaArquero`, `CSacerdote`; `CMapa` → `MapaNivel1`, `MapaNivel2`, `MapaNivel3`.
+- `CNivelBase` (abstracta) → `CGameManager`, `CGameManager2`, `CGameManager3`. La clase base reúne el estado de Kusi, el teclado, la pausa, la derrota y la huaraca; cada nivel implementa `actualizarCiclo`, `renderizarEscena` y `registrarTeclaAbajo`. `MyForm` maneja el nivel activo como `CNivelBase^` sin preguntar cuál es.
+- `CConfiguracion` (`PARAMETERS.txt`), `CPuntajes` (`SCORES.bin`) y `CRecursos` (caché de imágenes, pinceles y fuentes).
 
 ## Cómo ejecutarlo
 1. Visual Studio 2022 con la carga «Desarrollo para el escritorio con C++» y el componente C++/CLI.
@@ -54,3 +57,14 @@ Trabajo grupal del curso Algoritmos (UPC):
 - Maricel Modesto (u20251j569)
 
 Antes de esta versión en Windows Forms, el juego tuvo una primera versión en consola durante el ciclo.
+
+## Mejoras posteriores a la entrega
+Después de la entrega se mejoró el código sin cambiar el juego (una mejora por commit):
+- Proyecto renombrado de `TF` a `Sinchi` e ilustraciones de la historia comprimidas (de 305 MB a 20 MB).
+- Corrección del ícono de la moneda en la tienda.
+- `FILES/PARAMETERS.txt` y `FILES/SCORES.bin` con validación y mensajes de error, como pedía el enunciado.
+- Cada imagen se carga una sola vez y se comparte entre niveles.
+- Pinceles, lápices y fuentes del HUD, el menú y la tienda se reutilizan en lugar de crearse en cada fotograma.
+- Clase base `CNivelBase` para los 3 niveles y `MyForm` con polimorfismo, eliminando código repetido.
+
+La versión de la entrega original está en la etiqueta `v1.0-tb2`.
