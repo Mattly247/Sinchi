@@ -1,0 +1,18 @@
+# Visual Studio
+.vs/
+x64/
+x86/
+Debug/
+Release/
+*.user
+*.suo
+*.pdb
+*.exe
+*.ilk
+*.obj
+*.tlog
+*.log
+Interop/
+*Interop*.dll
+
+*.zip

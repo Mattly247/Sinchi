@@ -1,0 +1,50 @@
+# Sinchi
+
+Videojuego 2D en C++/CLI (Windows Forms) desarrollado como Trabajo Final del curso **Algoritmos (UPC, 2026)** por el equipo **The C++nquerors**.
+
+Ambientado en el Tawantinsuyu, sigue a **Kusi**, que deserta del sistema imperial para salvar a su hermana **Cusi Coyllur** de ser sacrificada. El juego plantea el conflicto entre obedecer al sistema o proteger a un ser querido, a partir de una investigación sobre la deshumanización en el Imperio Incaico (capacocha, acllas, yanaconas).
+
+## Qué incluye
+- **3 niveles** con objetivos distintos: un largo recorrido escapando de los chasquis junto a la hermana, oleadas de arariwas (cuerpo a cuerpo y arqueros) y el jefe final, el Sacerdote (Willaq Umu).
+- Historia narrada con 37 ilustraciones y capítulos entre niveles.
+- Tienda con el camayoc, monedas, hojas de coca, infusión de muña y mejoras de la huaraca.
+- HUD, pausa, menú, configuración y créditos.
+- Sprites animados en las 4 direcciones, hechos a mano por el equipo.
+
+## Controles
+| Tecla | Acción |
+|---|---|
+| W A S D / flechas | Moverse |
+| Shift | Correr |
+| Espacio | Saltar |
+| L | Disparar la huaraca |
+| K | Golpe (embestida en el nivel 3) |
+| C | Comer hoja de coca |
+| V | Tomar infusión de muña (+30 de vida) |
+| E | Hablar con el camayoc (tienda) |
+| Esc | Pausa |
+| X / O | Avanzar / omitir la historia |
+
+## Diseño
+Programación orientada a objetos con herencia y polimorfismo: `CEntidad` (abstracta) → `CPersonaje` → `CJugador`, `CHermana`; `CEnemigo` → `CChasqui`, `CArariwa`, `CArariwaArquero`, `CSacerdote`; `CMapa` → `MapaNivel1`, `MapaNivel2`, `MapaNivel3`. Cada nivel tiene su propio administrador (`CGameManager`, `CGameManager2`, `CGameManager3`), y `MyForm` coordina historia, música y transiciones.
+
+## Cómo ejecutarlo
+1. Visual Studio 2022 con la carga «Desarrollo para el escritorio con C++» y el componente C++/CLI.
+2. Abrir `Sinchi.sln`, configuración `Debug | x64`, y ejecutar (F5).
+
+Requiere Windows y .NET Framework 4.7.2. Los recursos (`Imagenes`, `Musica`, `historia`) se cargan desde la carpeta del proyecto, por eso hay que ejecutarlo desde Visual Studio.
+
+## Recursos y uso de IA
+- **Sprites:** dibujados a mano por el equipo.
+- **Ilustraciones y fondos:** generados con ChatGPT y Gemini.
+- **Música:** generada con Gemini.
+
+El curso permitía IA con bitácora obligatoria; todo fue revisado y adaptado por el equipo. Las ilustraciones de la historia están comprimidas a JPG (1920 px) para que el repositorio sea liviano.
+
+## Equipo
+Trabajo grupal del curso Algoritmos (UPC):
+- Jheyson Salcedo (u20251o850)
+- Mathias Lazo (u20251k078)
+- Maricel Modesto (u20251j569)
+
+Antes de esta versión en Windows Forms, el juego tuvo una primera versión en consola durante el ciclo.
