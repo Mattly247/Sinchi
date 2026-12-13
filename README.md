@@ -28,6 +28,9 @@ Ambientado en el Tawantinsuyu, sigue a **Kusi**, que deserta del sistema imperia
 ## Configuración (`FILES/PARAMETERS.txt`)
 Archivo de texto con 6 parámetros del juego (`CLAVE=valor`): vida máxima de Kusi, daño de los chasquis, vida de los arariwas, rondas del nivel 2, arqueros por ronda y vida del Sacerdote. Se lee al iniciar y se vuelve a escribir; si falta, tiene una línea mal escrita o un valor fuera de rango, el juego muestra un aviso y usa el valor por defecto.
 
+## Puntajes (`FILES/SCORES.bin`)
+Archivo binario con el ranking (nombre, puntaje, fecha, resultado y nivel alcanzado). Al terminar cada partida, con **YOU WIN** o **YOU LOST**, el juego pide el nombre, guarda el registro y muestra una ventana con el top 10. Puntaje: 300 por cada nivel completado, más las monedas, más la vida restante si se gana. Si el archivo está dañado, se avisa, se guarda una copia y se empieza un ranking nuevo.
+
 ## Diseño
 Programación orientada a objetos con herencia y polimorfismo: `CEntidad` (abstracta) → `CPersonaje` → `CJugador`, `CHermana`; `CEnemigo` → `CChasqui`, `CArariwa`, `CArariwaArquero`, `CSacerdote`; `CMapa` → `MapaNivel1`, `MapaNivel2`, `MapaNivel3`. Cada nivel tiene su propio administrador (`CGameManager`, `CGameManager2`, `CGameManager3`), y `MyForm` coordina historia, música y transiciones.
 

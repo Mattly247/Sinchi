@@ -1154,4 +1154,6 @@ public:
     property bool JugadorVivo { bool get() { return jugadorVivo; } }
     property bool EnPausa { bool get() { return enPausa; } }
     property bool NivelTerminado { bool get() { return nivelTerminado; } }
+    property int MonedasJugador { int get() { return monedas; } }
+    property int VidaJugador { int get() { return jugador->Vida; } }
 };

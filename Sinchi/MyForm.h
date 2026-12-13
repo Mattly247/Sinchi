@@ -11,6 +11,7 @@
 #include "GameManager2.h"
 #include "GameManager3.h"
 #include "Menu.h"
+#include "Puntajes.h"
 
 namespace JUEGOH2 {
 
@@ -23,6 +24,34 @@ namespace JUEGOH2 {
     public ref class MyForm : public System::Windows::Forms::Form
     {
     private:
+        // Nivel (objeto GameManager) cuya derrota ya se registro en
+        // SCORES.bin, para no pedir el nombre dos veces por la misma partida.
+        Object^ nivelConDerrotaRegistrada;
+
+        // Fin de partida (YOU WIN o YOU LOST): calcula el puntaje, pide el
+        // nombre, lo guarda en FILES/SCORES.bin y muestra el ranking.
+        // Puntaje = VALOR_NIVEL por cada nivel completado + monedas
+        // (+ la vida restante si gano).
+        void RegistrarFinDePartida(bool victoria, int nivel, int monedas, int vida) {
+            bool timerActivo = this->timer1->Enabled;
+            this->timer1->Stop();
+
+            int nivelesCompletados = victoria ? 3 : nivel - 1;
+            int puntaje = nivelesCompletados * VALOR_NIVEL + monedas + (victoria ? vida : 0);
+
+            CRegistroPuntaje^ registro = gcnew CRegistroPuntaje();
+            registro->Nombre = CVentanasPuntaje::PedirNombre(this, puntaje, victoria);
+            registro->Puntaje = puntaje;
+            registro->Fecha = DateTime::Now;
+            registro->Victoria = victoria;
+            registro->Nivel = nivel;
+
+            List<CRegistroPuntaje^>^ ranking = CPuntajes::Agregar(registro);
+            CVentanasPuntaje::MostrarRanking(this, ranking, registro);
+
+            if (timerActivo) this->timer1->Start();
+        }
+
         // Que hacer apenas termina (o se omite) la secuencia de historia
         // actual: arrancar el gameplay del Nivel 1, o mostrar la pantalla
         // de transicion de "Nivel 1 completado" antes de seguir al Nivel 2.
@@ -250,6 +279,9 @@ namespace JUEGOH2 {
                 break;
 
             case AccionTrasHistoria::VolverAlMenuTrasHistoriaFinal:
+                // YOU WIN: el Sacerdote fue derrotado y termino la historia final
+                if (gameManager3 != nullptr)
+                    RegistrarFinDePartida(true, 3, gameManager3->MonedasJugador, gameManager3->VidaJugador);
                 menu->quiereJugar = false;
                 nivelActual = 1;
                 gameManager = gcnew CGameManager();
@@ -465,6 +497,12 @@ namespace JUEGOH2 {
             else if (nivelActual == 1) {
                 gameManager->actualizarCiclo(w, h);
 
+                // YOU LOST: Kusi se quedo sin vida en este nivel
+                if (!gameManager->JugadorVivo && nivelConDerrotaRegistrada != gameManager) {
+                    nivelConDerrotaRegistrada = gameManager;
+                    RegistrarFinDePartida(false, 1, gameManager->MonedasJugador, 0);
+                }
+
                 // Nivel 1 completado: pasa AUTOMATICAMENTE al Nivel 2 (sin
                 // esperar ninguna tecla), pero primero muestra las imagenes
                 // 12-14 y recien despues la pantalla de transicion.
@@ -479,6 +517,12 @@ namespace JUEGOH2 {
             }
             else if (nivelActual == 2) {
                 gameManager2->actualizarCiclo(w, h);
+
+                // YOU LOST: Kusi se quedo sin vida en este nivel
+                if (!gameManager2->JugadorVivo && nivelConDerrotaRegistrada != gameManager2) {
+                    nivelConDerrotaRegistrada = gameManager2;
+                    RegistrarFinDePartida(false, 2, gameManager2->MonedasJugador, 0);
+                }
 
                 // Nivel 2 completado: espera 1 segundo (para que se note el
                 // golpe final) antes de pasar a las imagenes 20-24 y luego
@@ -503,6 +547,12 @@ namespace JUEGOH2 {
             }
             else {
                 gameManager3->actualizarCiclo(w, h);
+
+                // YOU LOST: Kusi se quedo sin vida en este nivel
+                if (!gameManager3->JugadorVivo && nivelConDerrotaRegistrada != gameManager3) {
+                    nivelConDerrotaRegistrada = gameManager3;
+                    RegistrarFinDePartida(false, 3, gameManager3->MonedasJugador, 0);
+                }
 
                 // Nivel 3 completado (Sacerdote derrotado): misma espera de
                 // 1 segundo antes de mostrar las imagenes 30-37.

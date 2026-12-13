@@ -16,3 +16,7 @@ Interop/
 *Interop*.dll
 
 *.zip
+
+# Puntajes de cada jugador (los crea el juego)
+Sinchi/FILES/SCORES.bin
+Sinchi/FILES/SCORES_danado.bin
