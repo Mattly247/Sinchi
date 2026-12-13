@@ -136,6 +136,7 @@
     <ClInclude Include="MapaNivel3.h" />
     <ClInclude Include="Menu.h" />
     <ClInclude Include="Moneda.h" />
+    <ClInclude Include="NivelBase.h" />
     <ClInclude Include="MyForm.h">
       <FileType>CppForm</FileType>
     </ClInclude>

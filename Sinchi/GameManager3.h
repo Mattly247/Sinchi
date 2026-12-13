@@ -1,6 +1,7 @@
 #pragma once
 #include "Constantes.h"
 #include "Recursos.h"
+#include "NivelBase.h"
 #include "Jugador.h"
 #include "EfectoEmbestidaKusi.h"
 #include "Camara.h"
@@ -19,12 +20,9 @@ using namespace System;
 using namespace System::Drawing;
 using namespace System::Windows::Forms;
 
-public ref class CGameManager3 {
+public ref class CGameManager3 : public CNivelBase {
 private:
-    CJugador^ jugador;
     MapaNivel3^ mapa;
-    CCamara^ camara;
-    CHud^ hud;
     CSacerdote^ sacerdote;
 
     // --- Proyectiles del Sacerdote ---
@@ -49,7 +47,6 @@ private:
     // --- Proyectiles de Kusi ---
     static const int MAX_PROYECTILES_KUSI = 5;
     array<CProyectil^>^ proyectilesKusi;
-    Image^ spritePiedraKusi;
 
     // --- Llamas de la embestida ---
     static const int MAX_LLAMAS_EMBESTIDA = 20;
@@ -102,24 +99,12 @@ private:
     // segundos y luego desaparece sola.
     // Notificacion de objetivo al empezar el nivel (se muestra PRIMERO,
     // antes que la de "tu golpe evoluciono", para que no se encimen).
-    int timerNotificacionObjetivo;
-    static const int FRAMES_NOTIFICACION_OBJETIVO = 240; // ~4 segundos a 60 FPS
 
     int timerNotificacionEmbestida;
     static const int FRAMES_NOTIFICACION_EMBESTIDA = 240; // ~4 segundos a 60 FPS
 
-    array<bool>^ teclas;
-    int  camaraOffsetX;
-    bool enPausa;
-    bool jugadorVivo;
-    bool nivelTerminado;
 
     // --- Economia heredada ---
-    int monedas;
-    int hojasCoca;
-    int infusionesMuna;
-    int danoBase;
-    int danoComprado;
 
 public:
     CGameManager3() {
@@ -256,32 +241,12 @@ public:
         proyectilesKusi = gcnew array<CProyectil^>(MAX_PROYECTILES_KUSI);
     }
 
-    void HeredarDeNivel1(bool tieneHuaraca, bool tieneGolpe, int monedasHeredadas,
-        int hojasCocaHeredadas, int infusionesMunaHeredadas, int danoCompradoHeredado, int vidaHeredada) {
-        jugador->TieneHuaraca = tieneHuaraca;
-        jugador->TieneGolpe = tieneGolpe;
-        monedas = monedasHeredadas;
-        hojasCoca = hojasCocaHeredadas;
-        infusionesMuna = infusionesMunaHeredadas;
-        danoComprado = danoCompradoHeredado;
-        jugador->Vida = vidaHeredada; // Kusi no debe regenerarse al 100% al cambiar de nivel
-    }
-
-    void registrarTeclaAbajo(int keyCode) {
+    virtual void registrarTeclaAbajo(int keyCode) override {
         if (keyCode >= 0 && keyCode < 256) teclas[keyCode] = true;
         if (keyCode == (int)Keys::Escape) enPausa = !enPausa;
         if (!jugadorVivo || enPausa) return;
 
-        if (keyCode == (int)Keys::C && hojasCoca > 0) {
-            jugador->comerCoca();
-            hojasCoca--;
-        }
-        if (keyCode == (int)Keys::V && infusionesMuna > 0) {
-            int vidaNueva = jugador->Vida + 30;
-            if (vidaNueva > VIDA_MAX) vidaNueva = VIDA_MAX;
-            jugador->Vida = vidaNueva;
-            infusionesMuna--;
-        }
+        UsarConsumibles(keyCode); // teclas C y V (CNivelBase)
         if (keyCode == (int)Keys::L && jugador->TieneHuaraca)
             jugador->IniciarDisparo();
         if (keyCode == (int)Keys::K && jugador->TieneGolpe) {
@@ -289,10 +254,6 @@ public:
                 ReiniciarImpactosEmbestidaKusi();
             }
         }
-    }
-
-    void registrarTeclaArriba(int keyCode) {
-        if (keyCode >= 0 && keyCode < 256) teclas[keyCode] = false;
     }
 
     void DispararHuaraca() {
@@ -754,7 +715,7 @@ public:
         }
     }
 
-    void actualizarCiclo(int anchoVentana, int altoVentana) {
+    virtual void actualizarCiclo(int anchoVentana, int altoVentana) override {
         if (enPausa || !jugadorVivo || nivelTerminado) return;
 
         if (timerNotificacionObjetivo > 0) {
@@ -1013,7 +974,7 @@ public:
         CrearProyectilSacerdote(salidaX, centroY + 45, velH, velD, spritePoderVerde, danoE, 64);
     }
 
-    void renderizarEscena(Graphics^ g, int anchoVentana, int altoVentana) {
+    virtual void renderizarEscena(Graphics^ g, int anchoVentana, int altoVentana) override {
         g->Clear(Color::Black);
 
         // 1. Mapa
@@ -1137,24 +1098,4 @@ public:
             hud->DibujarDerrota(g, anchoVentana, altoVentana);
     }
 
-    void ActualizarMousePausa(int x, int y) { hud->ActualizarMouse(x, y); }
-
-    bool ProcesarClickPausa(int clickX, int clickY) {
-        if (!enPausa) return false;
-        int r = hud->ProcesarClickPausa(clickX, clickY);
-        if (r == 1) enPausa = false;
-        else if (r == 2) return true;
-        return false;
-    }
-
-    bool ProcesarClickDerrota(int clickX, int clickY) {
-        if (jugadorVivo) return false;
-        return hud->ProcesarClickDerrota(clickX, clickY);
-    }
-
-    property bool JugadorVivo { bool get() { return jugadorVivo; } }
-    property bool EnPausa { bool get() { return enPausa; } }
-    property bool NivelTerminado { bool get() { return nivelTerminado; } }
-    property int MonedasJugador { int get() { return monedas; } }
-    property int VidaJugador { int get() { return jugador->Vida; } }
 };

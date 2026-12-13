@@ -1,6 +1,7 @@
 #pragma once
 #include "Constantes.h"
 #include "Recursos.h"
+#include "NivelBase.h"
 #include "Jugador.h"
 #include "Hermana.h"
 #include "Chasqui.h"
@@ -16,13 +17,10 @@ using namespace System;
 using namespace System::Drawing;
 using namespace System::Windows::Forms;
 
-public ref class CGameManager {
+public ref class CGameManager : public CNivelBase {
 private:
-    CJugador^ jugador;
     CHermana^ hermana;
     MapaNivel1^ mapa;
-    CCamara^ camara;
-    CHud^ hud;
     CCamayoc^ camayoc;
     CTienda^ tienda;
 
@@ -48,7 +46,6 @@ private:
     // una lista que crezca: solo puede haber unos pocos volando a la vez.
     static const int MAX_PROYECTILES = 5;
     array<CProyectil^>^ proyectiles;
-    Image^ spritePiedraKusi; // piedra_kusi.png, imagen estatica (1 frame), proporcional a 64x64
 
     // Notificacion "PRESIONA L PARA USAR LA HUARACA": aparece al comprarla
     // en la tienda y desaparece sola despues de NOTIF_HUARACA_FRAMES.
@@ -56,20 +53,8 @@ private:
     int timerNotifHuaraca;
     static const int NOTIF_HUARACA_FRAMES = 240; // 4 segundos a 60 FPS
 
-    array<bool>^ teclas;
-    int camaraOffsetX;
-    int monedas;
-    int hojasCoca;       // Cantidad de hojas de coca disponibles para usar
-    int infusionesMuna;  // Cantidad de Infusiones de Muna disponibles para usar (tecla V, +30 vida)
-    int danoBase;        // Dano base de la huaraca, antes de mejoras
-    int danoComprado;    // Dano extra comprado en la tienda del Camayoc
-    bool jugadorVivo;
-    bool nivelTerminado;
 
     // Notificacion de objetivo al empezar el nivel.
-    int timerNotificacionObjetivo;
-    static const int FRAMES_NOTIFICACION_OBJETIVO = 240; // ~4 segundos a 60 FPS
-    bool enPausa;
     bool enZonaSegura;     // true cuando Kusi llega al puesto del Camayoc (los Chasquis se desactivan)
     bool cercaDelCamayoc;  // true cuando Kusi esta dentro del area de interaccion (puede presionar E)
     bool tiendaAbierta;    // true mientras el menu de la tienda esta abierto
@@ -236,7 +221,7 @@ public:
         // se ignora hasta que alguno de los anteriores se desactive.
     }
 
-    void registrarTeclaAbajo(int keyCode) {
+    virtual void registrarTeclaAbajo(int keyCode) override {
         if (keyCode >= 0 && keyCode < 256) teclas[keyCode] = true;
 
         if (keyCode == (int)Keys::Escape) {
@@ -249,16 +234,7 @@ public:
         }
 
         if (jugadorVivo && !enPausa && !tiendaAbierta) {
-            if (keyCode == (int)Keys::C && hojasCoca > 0) {
-                jugador->comerCoca();
-                hojasCoca--;
-            }
-            if (keyCode == (int)Keys::V && infusionesMuna > 0) {
-                int vidaNueva = jugador->Vida + 30;
-                if (vidaNueva > VIDA_MAX) vidaNueva = VIDA_MAX;
-                jugador->Vida = vidaNueva;
-                infusionesMuna--;
-            }
+            UsarConsumibles(keyCode); // teclas C y V (CNivelBase)
             if (keyCode == (int)Keys::L && jugador->TieneHuaraca) {
                 jugador->IniciarDisparo();
             }
@@ -276,11 +252,7 @@ public:
         }
     }
 
-    void registrarTeclaArriba(int keyCode) {
-        if (keyCode >= 0 && keyCode < 256) teclas[keyCode] = false;
-    }
-
-    void actualizarCiclo(int anchoVentana, int altoVentana) {
+    virtual void actualizarCiclo(int anchoVentana, int altoVentana) override {
         if (enPausa || tiendaAbierta || !jugadorVivo || nivelTerminado) return;
 
         if (timerNotificacionObjetivo > 0) timerNotificacionObjetivo--;
@@ -373,7 +345,7 @@ public:
         if (jugador->MundoX >= MAPA_ANCHO - 150) nivelTerminado = true;
     }
 
-    void renderizarEscena(Graphics^ g, int anchoVentana, int altoVentana) {
+    virtual void renderizarEscena(Graphics^ g, int anchoVentana, int altoVentana) override {
         g->Clear(Color::Black);
 
         mapa->dibujar(g, camaraOffsetX, anchoVentana, altoVentana);
@@ -519,31 +491,7 @@ public:
         }
     }
 
-    // Se llama desde MyForm cuando se hace click con el mouse mientras
-    // !jugadorVivo (pantalla de derrota activa). Si se hizo click en
-    // "Reiniciar Nivel", recrea el GameManager por completo (mismo
-    // patron que usa "Salir al menu" desde la pausa).
-    bool ProcesarClickDerrota(int clickX, int clickY) {
-        if (jugadorVivo) return false;
-        return hud->ProcesarClickDerrota(clickX, clickY);
-    }
-
-    // Se llama desde MyForm cuando se hace click con el mouse mientras enPausa == true.
-    // Devuelve true si el click fue "Salir al menu" (para que MyForm vuelva al MenuPrincipal).
-    bool ProcesarClickPausa(int clickX, int clickY) {
-        if (!enPausa) return false;
-
-        int resultado = hud->ProcesarClickPausa(clickX, clickY);
-        if (resultado == 1) {
-            enPausa = false; // Reanudar
-        }
-        else if (resultado == 2) {
-            return true; // Salir al menu (MyForm decide que hacer)
-        }
-        return false;
-    }
-
-    void ActualizarMousePausa(int x, int y) {
+    virtual void ActualizarMousePausa(int x, int y) override {
         hud->ActualizarMouse(x, y);
         tienda->ActualizarMouse(x, y);
     }
@@ -576,19 +524,9 @@ public:
     }
 
     property int CamaraOffsetX { int get() { return camaraOffsetX; } }
-    property bool JugadorVivo { bool get() { return jugadorVivo; } }
-    property bool NivelTerminado { bool get() { return nivelTerminado; } }
-    property bool EnPausa { bool get() { return enPausa; } }
     property bool TiendaAbierta { bool get() { return tiendaAbierta; } }
 
     // Se usan al pasar del Nivel 1 al Nivel 2 (ver MyForm.h), para que Kusi
     // no pierda lo que ya desbloqueo/compro al entrar al siguiente nivel
     // (donde se crea un CJugador nuevo desde cero).
-    property bool TieneHuaracaJugador { bool get() { return jugador->TieneHuaraca; } }
-    property bool TieneGolpeJugador { bool get() { return jugador->TieneGolpe; } }
-    property int DanoCompradoJugador { int get() { return danoComprado; } }
-    property int MonedasJugador { int get() { return monedas; } }
-    property int VidaJugador { int get() { return jugador->Vida; } }
-    property int HojasCocaJugador { int get() { return hojasCoca; } }
-    property int InfusionesMunaJugador { int get() { return infusionesMuna; } }
 };

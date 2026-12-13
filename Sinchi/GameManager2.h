@@ -1,6 +1,7 @@
 #pragma once
 #include "Constantes.h"
 #include "Recursos.h"
+#include "NivelBase.h"
 #include "Jugador.h"
 #include "Camara.h"
 #include "MapaNivel2.h"
@@ -22,12 +23,9 @@ using namespace System::Windows::Forms;
 //  coca, muna), y un contador de enemigos en vez de la barra de
 //  progreso.
 // ============================================================
-public ref class CGameManager2 {
+public ref class CGameManager2 : public CNivelBase {
 private:
-    CJugador^ jugador;
     MapaNivel2^ mapa;
-    CCamara^ camara;
-    CHud^ hud;
 
     // Arreglo fijo de 3 Arariwas cuerpo a cuerpo. No se necesita una
     // lista que crezca.
@@ -46,7 +44,6 @@ private:
     // que el Nivel 1 (ver GameManager.h).
     static const int MAX_PROYECTILES = 5;
     array<CProyectil^>^ proyectiles;
-    Image^ spritePiedraKusi; // piedra_kusi.png, imagen estatica (1 frame), proporcional a 64x64
 
     // Radio de golpe cuerpo a cuerpo: se agranda el hitbox de Kusi por
     // este numero de pixeles en cada direccion al terminar la animacion
@@ -54,23 +51,11 @@ private:
     // dano. PARA TANTEAR: sube o baja este numero.
     static const int RADIO_GOLPE = 40;
 
-    array<bool>^ teclas;
-    int camaraOffsetX;
-    bool enPausa;
-    bool jugadorVivo;
-    bool nivelTerminado; // true cuando se completan las RONDAS_TOTALES_NIVEL2
 
     // Notificacion de objetivo al empezar el nivel.
-    int timerNotificacionObjetivo;
-    static const int FRAMES_NOTIFICACION_OBJETIVO = 240; // ~4 segundos a 60 FPS
     int rondaActual;     // ronda de enemigos actual (1 a RONDAS_TOTALES_NIVEL2)
 
     // --- Economia heredada del Nivel 1 (mismos elementos que alla) ---
-    int monedas;
-    int hojasCoca;
-    int infusionesMuna;
-    int danoBase;
-    int danoComprado;
 
 public:
     CGameManager2() {
@@ -221,21 +206,7 @@ public:
         }
     }
 
-    // Se llama UNA VEZ desde MyForm.h justo despues de crear este
-    // CGameManager2 (al entrar al Nivel 2, o al reiniciarlo tras morir),
-    // para que Kusi no pierda lo que ya desbloqueo/compro en el Nivel 1.
-    void HeredarDeNivel1(bool tieneHuaraca, bool tieneGolpe, int monedasHeredadas,
-        int hojasCocaHeredadas, int infusionesMunaHeredadas, int danoCompradoHeredado, int vidaHeredada) {
-        jugador->TieneHuaraca = tieneHuaraca;
-        jugador->TieneGolpe = tieneGolpe;
-        monedas = monedasHeredadas;
-        hojasCoca = hojasCocaHeredadas;
-        infusionesMuna = infusionesMunaHeredadas;
-        danoComprado = danoCompradoHeredado;
-        jugador->Vida = vidaHeredada; // Kusi no debe regenerarse al 100% al cambiar de nivel
-    }
-
-    void registrarTeclaAbajo(int keyCode) {
+    virtual void registrarTeclaAbajo(int keyCode) override {
         if (keyCode >= 0 && keyCode < 256) teclas[keyCode] = true;
 
         if (keyCode == (int)Keys::Escape) {
@@ -243,16 +214,7 @@ public:
         }
 
         if (jugadorVivo && !enPausa) {
-            if (keyCode == (int)Keys::C && hojasCoca > 0) {
-                jugador->comerCoca();
-                hojasCoca--;
-            }
-            if (keyCode == (int)Keys::V && infusionesMuna > 0) {
-                int vidaNueva = jugador->Vida + 30;
-                if (vidaNueva > VIDA_MAX) vidaNueva = VIDA_MAX;
-                jugador->Vida = vidaNueva;
-                infusionesMuna--;
-            }
+            UsarConsumibles(keyCode); // teclas C y V (CNivelBase)
             if (keyCode == (int)Keys::L && jugador->TieneHuaraca) {
                 jugador->IniciarDisparo();
             }
@@ -260,10 +222,6 @@ public:
                 jugador->IniciarGolpe();
             }
         }
-    }
-
-    void registrarTeclaArriba(int keyCode) {
-        if (keyCode >= 0 && keyCode < 256) teclas[keyCode] = false;
     }
 
     // Convierte jugador->IndexFila a la Direccion hacia donde debe volar
@@ -289,7 +247,7 @@ public:
         }
     }
 
-    void actualizarCiclo(int anchoVentana, int altoVentana) {
+    virtual void actualizarCiclo(int anchoVentana, int altoVentana) override {
         if (enPausa || !jugadorVivo || nivelTerminado) return;
 
         if (timerNotificacionObjetivo > 0) timerNotificacionObjetivo--;
@@ -474,7 +432,7 @@ public:
         if (jugador->Vida <= 0) jugadorVivo = false;
     }
 
-    void renderizarEscena(Graphics^ g, int anchoVentana, int altoVentana) {
+    virtual void renderizarEscena(Graphics^ g, int anchoVentana, int altoVentana) override {
         g->Clear(Color::Black);
 
         mapa->dibujar(g, camaraOffsetX, anchoVentana, altoVentana);
@@ -535,46 +493,8 @@ public:
         }
     }
 
-    void ActualizarMousePausa(int x, int y) {
-        hud->ActualizarMouse(x, y);
-    }
-
-    // Se llama desde MyForm cuando se hace click con el mouse mientras
-    // enPausa == true. Devuelve true si el click fue "Salir al menu"
-    // (MyForm decide que hacer, igual que en el Nivel 1).
-    bool ProcesarClickPausa(int clickX, int clickY) {
-        if (!enPausa) return false;
-
-        int resultado = hud->ProcesarClickPausa(clickX, clickY);
-        if (resultado == 1) {
-            enPausa = false; // Reanudar
-        }
-        else if (resultado == 2) {
-            return true; // Salir al menu
-        }
-        return false;
-    }
-
-    // Se llama desde MyForm cuando se hace click con el mouse mientras
-    // !jugadorVivo (pantalla de derrota). Si se hizo click en "Reiniciar
-    // Nivel", MyForm.h decide recrear este CGameManager2 desde cero.
-    bool ProcesarClickDerrota(int clickX, int clickY) {
-        if (jugadorVivo) return false;
-        return hud->ProcesarClickDerrota(clickX, clickY);
-    }
-
-    property bool JugadorVivo { bool get() { return jugadorVivo; } }
-    property bool EnPausa { bool get() { return enPausa; } }
 
     // Se usan al pasar del Nivel 2 al Nivel 3 (ver MyForm.h), para que
     // Kusi conserve lo que tenia/uso en el Nivel 2 (no lo del Nivel 1,
     // que puede estar desactualizado si compro o uso items aca).
-    property bool TieneHuaracaJugador { bool get() { return jugador->TieneHuaraca; } }
-    property bool TieneGolpeJugador { bool get() { return jugador->TieneGolpe; } }
-    property int MonedasJugador { int get() { return monedas; } }
-    property int VidaJugador { int get() { return jugador->Vida; } }
-    property int HojasCocaJugador { int get() { return hojasCoca; } }
-    property int InfusionesMunaJugador { int get() { return infusionesMuna; } }
-    property int DanoCompradoJugador { int get() { return danoComprado; } }
-    property bool NivelTerminado { bool get() { return nivelTerminado; } }
 };
