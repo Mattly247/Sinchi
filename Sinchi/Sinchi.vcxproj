@@ -143,6 +143,7 @@
     <ClInclude Include="Proyectil.h" />
     <ClInclude Include="Puntajes.h" />
     <ClInclude Include="RayoSacerdote.h" />
+    <ClInclude Include="Recursos.h" />
     <ClInclude Include="Sacerdote.h" />
     <ClInclude Include="Tienda.h" />
   </ItemGroup>

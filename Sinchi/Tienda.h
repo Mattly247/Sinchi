@@ -1,4 +1,5 @@
 #pragma once
+#include "Recursos.h"
 #include "Constantes.h"
 
 using namespace System;
@@ -71,13 +72,13 @@ public:
         precios = gcnew array<int>(CANTIDAD_ITEMS) { 80, 50, 20, 35 };
 
         iconos = gcnew array<Image^>(CANTIDAD_ITEMS);
-        try { iconos[0] = Image::FromFile("Imagenes\\huaraca.png"); }
+        try { iconos[0] = CRecursos::Imagen("Imagenes\\huaraca.png"); }
         catch (...) {}
-        try { iconos[1] = Image::FromFile("Imagenes\\aumento.png"); }
+        try { iconos[1] = CRecursos::Imagen("Imagenes\\aumento.png"); }
         catch (...) {}
-        try { iconos[2] = Image::FromFile("Imagenes\\coca.png"); }
+        try { iconos[2] = CRecursos::Imagen("Imagenes\\coca.png"); }
         catch (...) {}
-        try { iconos[3] = Image::FromFile("Imagenes\\muna.png"); }
+        try { iconos[3] = CRecursos::Imagen("Imagenes\\muna.png"); }
         catch (...) {}
 
         rectItems = gcnew array<Rectangle>(CANTIDAD_ITEMS);
@@ -86,7 +87,7 @@ public:
         mouseX = 0;
         mouseY = 0;
 
-        try { iconoMoneda = Image::FromFile("Imagenes\\Sprites\\moneda.png"); }
+        try { iconoMoneda = CRecursos::Imagen("Imagenes\\Sprites\\moneda.png"); }
         catch (...) { iconoMoneda = nullptr; }
 
         fuenteTitulo = gcnew System::Drawing::Font("Courier New", 20, FontStyle::Bold);

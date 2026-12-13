@@ -1,4 +1,5 @@
 #pragma once
+#include "Recursos.h"
 #include "Constantes.h"
 
 using namespace System;
@@ -69,12 +70,12 @@ public:
         mouseY = 0;
         framePulso = 0;
 
-        try { iconoMoneda = Image::FromFile("Imagenes\\Sprites\\moneda.png"); }
+        try { iconoMoneda = CRecursos::Imagen("Imagenes\\Sprites\\moneda.png"); }
         catch (...) { iconoMoneda = nullptr; }
 
-        try { iconoCoca = Image::FromFile("Imagenes\\coca.png"); }
+        try { iconoCoca = CRecursos::Imagen("Imagenes\\coca.png"); }
         catch (...) { iconoCoca = nullptr; }
-        try { iconoMuna = Image::FromFile("Imagenes\\muna.png"); }
+        try { iconoMuna = CRecursos::Imagen("Imagenes\\muna.png"); }
         catch (...) { iconoMuna = nullptr; }
     }
 

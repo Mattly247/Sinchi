@@ -1,5 +1,6 @@
 #pragma once
 #include "Constantes.h"
+#include "Recursos.h"
 #include "Jugador.h"
 #include "Camara.h"
 #include "MapaNivel2.h"
@@ -101,21 +102,21 @@ public:
         danoComprado = 0;
 
         try {
-            jugador->SpriteCaminar = Image::FromFile("Imagenes\\Sprites\\kusi\\walk_kusi.png");
-            jugador->SpriteCorrer = Image::FromFile("Imagenes\\Sprites\\kusi\\run_kusi.png");
-            jugador->SpriteSaltar = Image::FromFile("Imagenes\\Sprites\\kusi\\jump_kusi.png");
-            jugador->SpriteDisparar = Image::FromFile("Imagenes\\Sprites\\kusi\\shoot.png");
-            jugador->SpriteGolpe = Image::FromFile("Imagenes\\Sprites\\kusi\\golpe_kusi.png");
+            jugador->SpriteCaminar = CRecursos::Imagen("Imagenes\\Sprites\\kusi\\walk_kusi.png");
+            jugador->SpriteCorrer = CRecursos::Imagen("Imagenes\\Sprites\\kusi\\run_kusi.png");
+            jugador->SpriteSaltar = CRecursos::Imagen("Imagenes\\Sprites\\kusi\\jump_kusi.png");
+            jugador->SpriteDisparar = CRecursos::Imagen("Imagenes\\Sprites\\kusi\\shoot.png");
+            jugador->SpriteGolpe = CRecursos::Imagen("Imagenes\\Sprites\\kusi\\golpe_kusi.png");
         }
         catch (...) {
             // Si algun sprite no se encuentra, el juego sigue corriendo sin el
             // (CJugador ya valida sprite == nullptr antes de dibujar).
         }
 
-        try { spritePiedraKusi = Image::FromFile("Imagenes\\Sprites\\kusi\\piedra_kusi.png"); }
+        try { spritePiedraKusi = CRecursos::Imagen("Imagenes\\Sprites\\kusi\\piedra_kusi.png"); }
         catch (...) { spritePiedraKusi = nullptr; }
 
-        try { spriteFlecha = Image::FromFile("Imagenes\\Sprites\\arariwa\\flecha_arariwa.png"); }
+        try { spriteFlecha = CRecursos::Imagen("Imagenes\\Sprites\\arariwa\\flecha_arariwa.png"); }
         catch (...) { spriteFlecha = nullptr; }
 
         CrearArariwas();
@@ -147,9 +148,9 @@ public:
 
         Image^ spriteCaminarArariwa = nullptr;
         Image^ spriteGolpeArariwa = nullptr;
-        try { spriteCaminarArariwa = Image::FromFile("Imagenes\\Sprites\\arariwa\\walk_arariwa.png"); }
+        try { spriteCaminarArariwa = CRecursos::Imagen("Imagenes\\Sprites\\arariwa\\walk_arariwa.png"); }
         catch (...) {}
-        try { spriteGolpeArariwa = Image::FromFile("Imagenes\\Sprites\\arariwa\\golpe_arariwa.png"); }
+        try { spriteGolpeArariwa = CRecursos::Imagen("Imagenes\\Sprites\\arariwa\\golpe_arariwa.png"); }
         catch (...) {}
 
         double anguloBase = 2.0 * Math::PI / CANTIDAD_ARARIWAS; // 120 grados entre cada uno
@@ -194,9 +195,9 @@ public:
 
         Image^ spriteCaminarArquero = nullptr;
         Image^ spriteDispararArquero = nullptr;
-        try { spriteCaminarArquero = Image::FromFile("Imagenes\\Sprites\\arariwa\\walk_arariwaArquero.png"); }
+        try { spriteCaminarArquero = CRecursos::Imagen("Imagenes\\Sprites\\arariwa\\walk_arariwaArquero.png"); }
         catch (...) {}
-        try { spriteDispararArquero = Image::FromFile("Imagenes\\Sprites\\arariwa\\shoot_arariwa.png"); }
+        try { spriteDispararArquero = CRecursos::Imagen("Imagenes\\Sprites\\arariwa\\shoot_arariwa.png"); }
         catch (...) {}
 
         double progresoRonda = (double)rondaActual / (double)(RONDAS_TOTALES_NIVEL2 + 1);

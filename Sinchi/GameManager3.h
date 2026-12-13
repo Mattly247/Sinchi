@@ -1,5 +1,6 @@
 #pragma once
 #include "Constantes.h"
+#include "Recursos.h"
 #include "Jugador.h"
 #include "EfectoEmbestidaKusi.h"
 #include "Camara.h"
@@ -159,7 +160,7 @@ public:
         ataqueDefinitivoRealizado = false;
         ataqueDefinitivoActivo = false;
         timerAtaqueDefinitivo = 0;
-        try { spriteDefinitiva = Image::FromFile("Imagenes\\Sprites\\sacerdote\\definitiva.png"); }
+        try { spriteDefinitiva = CRecursos::Imagen("Imagenes\\Sprites\\sacerdote\\definitiva.png"); }
         catch (...) { spriteDefinitiva = nullptr; }
         // >>> FIN ATAQUE DEFINITIVO <<<
 
@@ -194,18 +195,18 @@ public:
 
         // Sprites de Kusi
         try {
-            jugador->SpriteCaminar = Image::FromFile("Imagenes\\Sprites\\kusi\\walk_kusi.png");
-            jugador->SpriteCorrer = Image::FromFile("Imagenes\\Sprites\\kusi\\run_kusi.png");
-            jugador->SpriteSaltar = Image::FromFile("Imagenes\\Sprites\\kusi\\jump_kusi.png");
-            jugador->SpriteDisparar = Image::FromFile("Imagenes\\Sprites\\kusi\\shoot.png");
-            jugador->SpriteEmbestida = Image::FromFile("Imagenes\\Sprites\\kusi\\embestida_kusi.png");
-            jugador->SpriteEfectoEmbestida = Image::FromFile(
+            jugador->SpriteCaminar = CRecursos::Imagen("Imagenes\\Sprites\\kusi\\walk_kusi.png");
+            jugador->SpriteCorrer = CRecursos::Imagen("Imagenes\\Sprites\\kusi\\run_kusi.png");
+            jugador->SpriteSaltar = CRecursos::Imagen("Imagenes\\Sprites\\kusi\\jump_kusi.png");
+            jugador->SpriteDisparar = CRecursos::Imagen("Imagenes\\Sprites\\kusi\\shoot.png");
+            jugador->SpriteEmbestida = CRecursos::Imagen("Imagenes\\Sprites\\kusi\\embestida_kusi.png");
+            jugador->SpriteEfectoEmbestida = CRecursos::Imagen(
                 "Imagenes\\Sprites\\kusi\\efecto_embestida_kusi.png"
             );
         }
         catch (...) {}
 
-        try { spritePiedraKusi = Image::FromFile("Imagenes\\Sprites\\kusi\\piedra_kusi.png"); }
+        try { spritePiedraKusi = CRecursos::Imagen("Imagenes\\Sprites\\kusi\\piedra_kusi.png"); }
         catch (...) { spritePiedraKusi = nullptr; }
 
         // Sacerdote
@@ -213,42 +214,42 @@ public:
         int sacerdoteY = NIVEL3_LIMITE_Y_ARRIBA + 50;
         sacerdote = gcnew CSacerdote(sacerdoteX, sacerdoteY);
         try {
-            sacerdote->SpriteCaminar = Image::FromFile("Imagenes\\Sprites\\sacerdote\\walk_sacerdote.png");
-            sacerdote->SpriteDisparar = Image::FromFile("Imagenes\\Sprites\\sacerdote\\shoot_sacerdote.png");
-            sacerdote->SpriteEmbestida = Image::FromFile("Imagenes\\Sprites\\sacerdote\\embestida_sacerdote.png");
+            sacerdote->SpriteCaminar = CRecursos::Imagen("Imagenes\\Sprites\\sacerdote\\walk_sacerdote.png");
+            sacerdote->SpriteDisparar = CRecursos::Imagen("Imagenes\\Sprites\\sacerdote\\shoot_sacerdote.png");
+            sacerdote->SpriteEmbestida = CRecursos::Imagen("Imagenes\\Sprites\\sacerdote\\embestida_sacerdote.png");
         }
         catch (...) {}
 
-        try { spritePoderMorado = Image::FromFile("Imagenes\\Sprites\\sacerdote\\poder_morado.png"); }
+        try { spritePoderMorado = CRecursos::Imagen("Imagenes\\Sprites\\sacerdote\\poder_morado.png"); }
         catch (...) { spritePoderMorado = nullptr; }
 
-        try { spritePoderVerde = Image::FromFile("Imagenes\\Sprites\\sacerdote\\poder_verde.png"); }
+        try { spritePoderVerde = CRecursos::Imagen("Imagenes\\Sprites\\sacerdote\\poder_verde.png"); }
         catch (...) { spritePoderVerde = nullptr; }
 
-        try { spriteRayos = Image::FromFile("Imagenes\\Sprites\\sacerdote\\rayos.png"); }
+        try { spriteRayos = CRecursos::Imagen("Imagenes\\Sprites\\sacerdote\\rayos.png"); }
         catch (...) { spriteRayos = nullptr; }
 
         // Sprite llama embestida
         try {
-            spriteLlamaEmbestida = Image::FromFile("Imagenes\\Sprites\\sacerdote\\llama_sacerdote.png");
+            spriteLlamaEmbestida = CRecursos::Imagen("Imagenes\\Sprites\\sacerdote\\llama_sacerdote.png");
         }
         catch (...) { spriteLlamaEmbestida = nullptr; }
 
         // Sprites de los cuatro guardianes invocados
-        try { spriteCaminarLancero = Image::FromFile("Imagenes\\Sprites\\arariwa\\walk_arariwa.png"); }
+        try { spriteCaminarLancero = CRecursos::Imagen("Imagenes\\Sprites\\arariwa\\walk_arariwa.png"); }
         catch (...) { spriteCaminarLancero = nullptr; }
 
-        try { spriteGolpeLancero = Image::FromFile("Imagenes\\Sprites\\arariwa\\golpe_arariwa.png"); }
+        try { spriteGolpeLancero = CRecursos::Imagen("Imagenes\\Sprites\\arariwa\\golpe_arariwa.png"); }
         catch (...) { spriteGolpeLancero = nullptr; }
 
         // Se usa walk_arariwa.png porque esta clase recorta cuadros de 64x64.
-        try { spriteCaminarArquero = Image::FromFile("Imagenes\\Sprites\\arariwa\\walk_arariwaArquero.png"); }
+        try { spriteCaminarArquero = CRecursos::Imagen("Imagenes\\Sprites\\arariwa\\walk_arariwaArquero.png"); }
         catch (...) { spriteCaminarArquero = nullptr; }
 
-        try { spriteDispararArquero = Image::FromFile("Imagenes\\Sprites\\arariwa\\shoot_arariwa.png"); }
+        try { spriteDispararArquero = CRecursos::Imagen("Imagenes\\Sprites\\arariwa\\shoot_arariwa.png"); }
         catch (...) { spriteDispararArquero = nullptr; }
 
-        try { spriteFlechaInvocada = Image::FromFile("Imagenes\\Sprites\\arariwa\\flecha_arariwa.png"); }
+        try { spriteFlechaInvocada = CRecursos::Imagen("Imagenes\\Sprites\\arariwa\\flecha_arariwa.png"); }
         catch (...) { spriteFlechaInvocada = nullptr; }
 
         proyectilesSacerdote = gcnew array<CProyectil^>(MAX_PROYECTILES_SACERDOTE);

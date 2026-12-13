@@ -1,5 +1,6 @@
 #pragma once
 #include "Constantes.h"
+#include "Recursos.h"
 #include "Jugador.h"
 #include "Hermana.h"
 #include "Chasqui.h"
@@ -103,7 +104,7 @@ public:
         int camayocY = 420;
         camayoc = gcnew CCamayoc(camayocX, camayocY);
         try {
-            camayoc->SpriteQuieto = Image::FromFile("Imagenes\\Sprites\\cuy.png");
+            camayoc->SpriteQuieto = CRecursos::Imagen("Imagenes\\Sprites\\cuy.png");
         }
         catch (...) {}
 
@@ -135,22 +136,22 @@ public:
 
     void CargarSprites() {
         try {
-            jugador->SpriteCaminar = Image::FromFile("Imagenes\\Sprites\\kusi\\walk_kusi.png");
-            jugador->SpriteCorrer = Image::FromFile("Imagenes\\Sprites\\kusi\\run_kusi.png");
-            jugador->SpriteSaltar = Image::FromFile("Imagenes\\Sprites\\kusi\\jump_kusi.png");
-            jugador->SpriteDisparar = Image::FromFile("Imagenes\\Sprites\\kusi\\shoot.png");
-            jugador->SpriteGolpe = Image::FromFile("Imagenes\\Sprites\\kusi\\golpe_kusi.png");
+            jugador->SpriteCaminar = CRecursos::Imagen("Imagenes\\Sprites\\kusi\\walk_kusi.png");
+            jugador->SpriteCorrer = CRecursos::Imagen("Imagenes\\Sprites\\kusi\\run_kusi.png");
+            jugador->SpriteSaltar = CRecursos::Imagen("Imagenes\\Sprites\\kusi\\jump_kusi.png");
+            jugador->SpriteDisparar = CRecursos::Imagen("Imagenes\\Sprites\\kusi\\shoot.png");
+            jugador->SpriteGolpe = CRecursos::Imagen("Imagenes\\Sprites\\kusi\\golpe_kusi.png");
 
-            hermana->SpriteCaminar = Image::FromFile("Imagenes\\Sprites\\hermana\\walk_hermana.png");
-            hermana->SpriteCorrer = Image::FromFile("Imagenes\\Sprites\\hermana\\run_hermana.png");
-            hermana->SpriteSaltar = Image::FromFile("Imagenes\\Sprites\\hermana\\jump_hermana.png");
+            hermana->SpriteCaminar = CRecursos::Imagen("Imagenes\\Sprites\\hermana\\walk_hermana.png");
+            hermana->SpriteCorrer = CRecursos::Imagen("Imagenes\\Sprites\\hermana\\run_hermana.png");
+            hermana->SpriteSaltar = CRecursos::Imagen("Imagenes\\Sprites\\hermana\\jump_hermana.png");
         }
         catch (...) {
             // Si algun archivo no se encuentra, el juego sigue corriendo sin ese sprite
             // (CJugador/CHermana ya validan sprite == nullptr antes de dibujar).
         }
 
-        try { spritePiedraKusi = Image::FromFile("Imagenes\\Sprites\\kusi\\piedra_kusi.png"); }
+        try { spritePiedraKusi = CRecursos::Imagen("Imagenes\\Sprites\\kusi\\piedra_kusi.png"); }
         catch (...) { spritePiedraKusi = nullptr; }
     }
 
@@ -170,8 +171,8 @@ public:
         for (int i = 0; i < CANTIDAD_CHASQUIS; i++) {
             chasquis[i] = gcnew CChasqui(posicionesX[i], posicionesY[i], offsetsY[i]);
             try {
-                chasquis[i]->SpriteCorrer = Image::FromFile("Imagenes\\Sprites\\chasqui\\run_chasqui.png");
-                chasquis[i]->SpriteSaltar = Image::FromFile("Imagenes\\Sprites\\chasqui\\jump_chasqui.png");
+                chasquis[i]->SpriteCorrer = CRecursos::Imagen("Imagenes\\Sprites\\chasqui\\run_chasqui.png");
+                chasquis[i]->SpriteSaltar = CRecursos::Imagen("Imagenes\\Sprites\\chasqui\\jump_chasqui.png");
             }
             catch (...) {}
         }
@@ -192,7 +193,7 @@ public:
         array<int>^ alturasCiclo = { 250, 450, 600, 350, 700 };
 
         Image^ spriteMoneda = nullptr;
-        try { spriteMoneda = Image::FromFile("Imagenes\\Sprites\\moneda.png"); }
+        try { spriteMoneda = CRecursos::Imagen("Imagenes\\Sprites\\moneda.png"); }
         catch (...) {}
 
         for (int i = 0; i < CANTIDAD_MONEDAS_MAPA; i++) {
